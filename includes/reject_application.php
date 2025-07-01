@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employee_id'])) {
     $stmt->execute([$employeeId]);
 
     // Redirect back to dashboard
-    header("Location: ../public/hr_dashboard.php");
+    header("Location: ../public/dashboard.php");
     exit;
 } else {
     echo "Invalid request.";

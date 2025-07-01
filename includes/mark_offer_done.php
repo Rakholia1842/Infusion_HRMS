@@ -39,7 +39,7 @@ $stmt->execute([
 
     
     // Redirect to dashboard
-    header("Location: ../public/hr_dashboard.php?tab=approved");
+    header("Location: ../public/dashboard?tab=approved");
     exit;
 } else {
     echo "Invalid request.";

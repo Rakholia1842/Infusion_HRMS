@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $employeeId = $_POST['employee_id'] ?? null;
     
     if (!$employeeId) {
-        header("Location: ../public/hr_dashboard.php?tab=approved&limit=5&fail=1");
+        header("Location: ../public/dashboard?tab=approved&limit=5&fail=1");
         die("Invalid Employee ID");
     }
 
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $employee = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$employee || empty($employee['offer_letter_path']) || !file_exists($employee['offer_letter_path'])) {
-        header("Location: ../public/hr_dashboard.php?tab=approved&limit=5&fail=2");
+        header("Location: ../public/dashboard?tab=approved&limit=5&fail=2");
         die("Employee or Offer Letter not found.");
     }
 
@@ -53,13 +53,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $update->execute([$employeeId]);
 
         echo "✅ Offer letter sent successfully to {$employee['email']}";
-        header("Location: ../public/hr_dashboard.php?tab=approved&limit=5&success=1");
+        header("Location: ../public/dashboard?tab=approved&limit=5&success=1");
         exit;
     } catch (Exception $e) {
-        header("Location: ../public/hr_dashboard.php??tab=approved&limit=5&fail=3");
+        header("Location: ../public/dashboard??tab=approved&limit=5&fail=3");
         echo "❌ Email could not be sent. Mailer Error: {$mail->ErrorInfo}";
     }
 } else {
     echo "Invalid request.";
+    header("Location: ../public/");
+    exit;
 }
 ?>

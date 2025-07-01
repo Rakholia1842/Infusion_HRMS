@@ -1,0 +1,11 @@
+    # Inside /public/.htaccess (create one if it doesn't exist)
+# ================================
+# /public/.htaccess file
+RewriteEngine On
+
+# Hide .php extension
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Default to index.php for root
+DirectoryIndex index.php

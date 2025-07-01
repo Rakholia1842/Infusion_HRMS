@@ -1,8 +1,10 @@
 <?php
+require_once "../init.php";
 if (isset($_SESSION['hr_logged_in'])) {
-    header("Location: hr_dashboard.php");
+    header("Location: dashboard");
     exit;
 }
+require_once "../includes/HrAuth.php";
 ?>
 <!DOCTYPE html>
 <html>
@@ -31,7 +33,7 @@ if (isset($_SESSION['hr_logged_in'])) {
 
 <div class="container mt-5">
     <h3 class="mb-3">HR Login</h3>
-    <form method="POST" action="../includes/HrAuth.php">
+    <form method="POST" action="../public/login.php">
         <div class="mb-3">
             <label>Email</label>
             <input type="email" name="hr_email" class="form-control" required>

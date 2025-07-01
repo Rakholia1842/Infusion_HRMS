@@ -8,16 +8,16 @@ if (isset($_POST['login_hr'])) {
 
     // For now, hardcoded — move to DB in Phase 2
     $valid_email = "hr@infusionbi.com";
-    $valid_password = "123456"; // For now, plain-text
+    $valid_password = "1"; // For now, plain-text
 
     if ($email === $valid_email && $password === $valid_password) {
         $_SESSION['hr_logged_in'] = true;
         $_SESSION['hr_email'] = $email;
-        header("Location: ../public/hr_dashboard.php");
+        header("Location: dashboard");
         exit;
     } else {
 
         echo "Invalid credentials";
-        header("Location: ../public/hr_login.php?fail=1");
+        header("Location: login?fail=1");
     }
 }

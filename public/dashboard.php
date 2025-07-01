@@ -49,26 +49,32 @@ $totalPages = ceil($totalRows / $limit);
 <body>
 
 <div class="text-end mb-3 me-3 mt-3">
-    <a href="../includes/logout.php" class="btn btn-outline-danger">Logout</a>
+    <a href="..\includes\logout.php" class="btn btn-outline-danger">Logout</a>
 </div>
+
+<div class="container mt-3">
+
+<!-- notification -->
+ <div class="row justify-content-md-center" style="position: absolute; left: 40%; top: 10%; z-index: -1;">
+
 <!-- Success Alert for email sent -->
 <?php if (isset($_GET['success'])): ?>
-    <div class="alert alert-success" id="alertBox">
+    <div class="col-md-auto alert alert-success" id="alertBox">
         ✅ Offer letter sent successfully!
     </div>
 
 <?php elseif (isset($_GET['fail']) && $_GET['fail'] == 1): ?>
-    <div class="alert alert-warning" id="alertBox">
+    <div class="col-md-auto alert alert-warning" id="alertBox">
         ⚠️ Invalid Employee ID!
     </div>
 
 <?php elseif (isset($_GET['fail']) && $_GET['fail'] == 2): ?>
-    <div class="alert alert-warning" id="alertBox">
+    <div class="col-md-auto alert alert-warning" id="alertBox">
         ⚠️ Employee or Offer Letter not found.!
     </div>
 
 <?php elseif (isset($_GET['fail']) && $_GET['fail'] == 3): ?>
-    <div class="alert alert-danger" id="alertBox">
+    <div class="col-md-auto alert alert-danger" id="alertBox">
         ❌ Email could not be sent. Mailer Error!
     </div>
 <?php endif; ?>
@@ -84,7 +90,10 @@ $totalPages = ceil($totalRows / $limit);
         }, 10000);
     </script>
 <?php endif; ?>
-<div class="container mt-3">
+
+</div>
+
+
     <h2 class="mb-4">HR Dashboard</h2>
 
     <!-- Tabs -->
@@ -235,7 +244,7 @@ $totalPages = ceil($totalRows / $limit);
                 </td>
                 <td>
                     <?php if ($r['status'] == 'pending'): ?>
-                        <form method="POST" action="../includes/OfferLetterGenerator.php" class="d-inline">
+                        <form method="POST" action="offerletter" class="d-inline">
                             <input type="hidden" name="employee_id" value="<?= htmlspecialchars($r['uid']) ?>">
                             <input type="hidden" name="employee_email" value="<?= htmlspecialchars($r['email']) ?>">
                             <input type="hidden" name="employee_name" value="<?= htmlspecialchars($r['name']) ?>">

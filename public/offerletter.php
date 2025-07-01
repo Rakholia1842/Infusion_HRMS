@@ -7,6 +7,12 @@
 <body class="bg-light">
 <?php
 require_once "../init.php";
+
+if (!isset($_SESSION['hr_logged_in'])) {
+    header("Location: hr_login.php");
+    exit;
+}
+
 use Dompdf\Dompdf;
 
 $showDownload = false;
@@ -58,9 +64,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
      $showDownload = true;
 }
 ?>
+<div class="text-end mb-3 me-3 mt-3">
+    <a href="..\includes\logout.php" class="btn btn-outline-danger">Logout</a>
+</div>
+
 <?php if ($showDownload): ?>
-<div class="container mt-5">
-    <h2 class="mb-4">✅ Offer letter generated!</strong></h2>
+
+  <div class="container mt-5">
+
+<h2 class="mb-4">✅ Offer letter generated!</strong></h2>
 
 <table class="table table-bordered table-hover">
         <thead class="table-dark">
@@ -74,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
             <tr style="text-align:center;">
                 <td><a href="<?php echo $filename; ?>" target="_blank">📄 Click to view and Download Offer Letter</a></td>
                 <td>
-                  <form method="POST" action="mark_offer_done.php">
+                  <form method="POST" action="../includes/mark_offer_done.php">
                     <input type="hidden" name="employeeId" value="<?php echo htmlspecialchars($employeeId); ?>">
                     <input type="hidden" name="employeeName" value="<?php echo htmlspecialchars($employeeName); ?>">
                     <input type="hidden" name="designation" value="<?php echo htmlspecialchars($designation); ?>">
