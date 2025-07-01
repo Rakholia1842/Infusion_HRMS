@@ -15,6 +15,7 @@ if (!isset($_SESSION['hr_logged_in'])) {
 
 use Dompdf\Dompdf;
 
+
 $showDownload = false;
 $filename = "";
 
@@ -49,9 +50,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
 
     // Generate PDF
     $dompdf = new Dompdf();
+    // ✅ Enable loading external resources (e.g. CSS, images)
+    $dompdf->set_option('isRemoteEnabled', true);
+
     $dompdf->loadHtml($template);
     $dompdf->setPaper('A4', 'portrait');
     $dompdf->render();
+    
 
     $filename = "../offers/" . $employeeId . "_" . preg_replace('/\s+/', '_', $employeeName) . "_offer_letter.pdf";
     file_put_contents($filename, $dompdf->output());

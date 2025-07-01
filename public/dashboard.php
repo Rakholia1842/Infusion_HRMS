@@ -44,6 +44,7 @@ $totalPages = ceil($totalRows / $limit);
 <head>
     <title>HR Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
     
 </head>
 <body>
@@ -55,7 +56,7 @@ $totalPages = ceil($totalRows / $limit);
 <div class="container mt-3">
 
 <!-- notification -->
- <div class="row justify-content-md-center" style="position: absolute; left: 40%; top: 10%; z-index: -1;">
+ <div class="row justify-content-md-center" style="position: absolute; left: 40%; top: 10%; z-index: 1;">
 
 <!-- Success Alert for email sent -->
 <?php if (isset($_GET['success'])): ?>
@@ -170,7 +171,9 @@ $totalPages = ceil($totalRows / $limit);
                 <td><?= htmlspecialchars($r['contract_tenure']) ?></td>
                 <td>
                     <?php if (!empty($r['offer_letter_path'])): ?>
-                        <a href="<?= htmlspecialchars($r['offer_letter_path']) ?>" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-file"></i></a>
+                        <a href="<?= htmlspecialchars($r['offer_letter_path']) ?>" target="_blank" class="btn btn-sm file-hover" >
+                            <img src="..\assets\img\ico\pdf.svg" alt="PDF File" width="28" height="30"/>
+                        </a>
                     <?php else: ?>
                         <span class="text-muted">N/A</span>
                     <?php endif; ?>
@@ -186,7 +189,7 @@ $totalPages = ceil($totalRows / $limit);
                         <input type="hidden" name="employee_email" value="<?= htmlspecialchars($r['email']) ?>">
                         <input type="hidden" name="employee_name" value="<?= htmlspecialchars($r['name']) ?>">
                         <input type="hidden" name="offer_letter_path" value="<?= htmlspecialchars($r['offer_letter_path']) ?>">
-                        <button type="submit" class="btn btn-sm btn-info">Send Mail</button>
+                        <button type="submit" class="btn btn-primary mail-button">Send Mail</button>
                     </form>
                 </td>
             <?php else: ?>

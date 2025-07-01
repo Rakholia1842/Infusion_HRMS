@@ -1,0 +1,22 @@
+
+
+/* Dashnoard Approved Employee  */
+
+    /* offer letter file styling */
+
+    .file-hover img {
+        /* border-radius: 35%; */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .file-hover:hover img {
+        transform: scale(1.2);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+
+    /* Mail Button */
+    .mail-button{
+        font-size: 12px;
+        
+    }

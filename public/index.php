@@ -74,11 +74,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="bg-light">
 <div class="container mt-5">
     <h3 class="mb-4">Employee Onboarding Form</h3>
-    
+   
+   <!-- input submit message  -->
+    <div class="row justify-content-md-center" style="position: absolute; left: 40%; top: 10%; z-index: 1;">
     <?php if ($successMsg): 
-        echo '<div class="alert alert-success">' . $successMsg  . '</div>';
+        echo '<div id = "inputalert" class="alert alert-success">' . $successMsg  . '</div>';
     endif; ?>
-
+    </div>
+     <?php if ($successMsg): ?>
+     <script>
+        // Hide the alert after 10 seconds (10000 milliseconds)
+        setTimeout(function () {
+            const alertBox = document.getElementById('inputalert');
+            if (alertBox) {
+                alertBox.style.display = 'none';
+            }
+        }, 10000);
+    </script>
+    <?php endif; ?>
+    <!-- Input form start  -->
     <form method="post" enctype="multipart/form-data" class="bg-white p-4 shadow rounded">
         <div class="row mb-3">
             <div class="col-md-6"><label class="form-label">Name</label><input required type="text" name="name" class="form-control"></div>
