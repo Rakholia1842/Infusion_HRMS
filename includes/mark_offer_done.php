@@ -16,12 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employeeId'], $_POST[
 
         // Update offer_inputs table
 $stmt = $pdo->prepare("INSERT INTO offer_inputs (
-    uid, name, designation, department, salary, employment_type, contract_tenure, start_date, offer_letter_path, employeestatus, email_status
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 'pending')");
+    uid,  designation, department, salary, employment_type, contract_tenure, joining_date, offer_letter_path, email_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')");
 
 $stmt->execute([
     $employeeId,
-    $employeeName,
     $designation,
     $department,
     $salary,

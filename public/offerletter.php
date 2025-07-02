@@ -1,15 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Employee Onboarding</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <title>HR Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/dashboard.css" rel="stylesheet">
 </head>
-<body class="bg-light">
-<?php
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <nav id="sidebarMenu" class="sidebar d-flex flex-column flex-shrink-0 p-3 bg-white border-end">
+            <a href="dashboard" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+                <span class="fs-5 fw-bold">HR Panel</span>
+            </a>
+            <hr>
+            <!-- Dynamic Sidebar -->
+            <?php include 'partials/navbar.php'; ?>
+
+        </nav>
+
+        <!-- Content -->
+        <div class="flex-grow-1">
+            <!-- Navbar -->
+            <nav class="navbar navbar-light bg-light border-bottom px-3">
+                <span class="navbar-brand fw-bold">
+                    <img src="../assets/img/logo.png" alt="Infusion Logo" width="30" height="30" class="me-2">
+                    Infusion Business Intelligence
+                </span>
+                <a href="../includes/logout.php" class="btn btn-outline-danger">Logout</a>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="container-fluid p-4">
+                    <?php
 require_once "../init.php";
 
-if (!isset($_SESSION['hr_logged_in'])) {
-    header("Location: hr_login.php");
+if (!isset($_SESSION['user_logged_in'])) {
+    header("Location: login.php");
     exit;
 }
 
@@ -69,9 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
      $showDownload = true;
 }
 ?>
-<div class="text-end mb-3 me-3 mt-3">
-    <a href="..\includes\logout.php" class="btn btn-outline-danger">Logout</a>
-</div>
+
 
 <?php if ($showDownload): ?>
 
@@ -101,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
                     <input type="hidden" name="tenure" value="<?php echo htmlspecialchars($_POST['tenure']); ?>">
                     <input type="hidden" name="startDate" value="<?php echo htmlspecialchars($startDate); ?>">
                     <input type="hidden" name="filename" value="<?php echo htmlspecialchars($filename); ?>">
-                    <button type="submit" name="done" value="✅ Done & Return to Dashboard" class="btn btn-primary">Return to Dashboard</button>
+                    <button type="submit" name="done" value="✅ Done & Return to Dashboard" class="btn btn-primary">Approve Offer Letter</button>
                   </form>
                 </td>
              
@@ -128,7 +157,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
             </div>
             <div class="col-md-6">
               <label class="form-label">Department</label>
-              <input required type="text" name="department" class="form-control">
+               <select name="department" required class="form-select" required>
+                    <option value="">Select Option</option>
+                    <option value="sales">Sales</option>
+                    <option value="hr">HR</option>
+                    <option value="admin">Admin</option>
+                </select>
             </div>
   </div>
   <div class="row mb-3">
@@ -139,6 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
             <div class="col-md-6">
               <label class="form-label">Employment Type:</label>
               <select name="employment_type" required onchange="document.getElementById('tenureInput').style.display = this.value == 'Contractual' ? 'block' : 'none'" class="form-select" required>
+                    <option value="">Select Option</option>
                     <option value="Permanent">Permanent</option>
                     <option value="Contractual">Contractual</option>
                 </select>
@@ -166,6 +201,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
 <br/>
 
 
+            </main>
+        </div>
+    </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
+

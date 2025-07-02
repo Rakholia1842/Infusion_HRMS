@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $employeeId = $_POST['employee_id'] ?? null;
     
     if (!$employeeId) {
-        header("Location: ../public/dashboard?tab=approved&limit=5&fail=1");
+        header("Location: public/dashboard?tab=approved&limit=5&fail=1");
         die("Invalid Employee ID");
     }
 
@@ -20,7 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $employee = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$employee || empty($employee['offer_letter_path']) || !file_exists($employee['offer_letter_path'])) {
-        header("Location: ../public/dashboard?tab=approved&limit=5&fail=2");
+        
+        header("Location: public/dashboard?tab=approved&limit=5&fail=2");
         die("Employee or Offer Letter not found.");
     }
 

@@ -46,8 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$name, $email, $mobile, $dob, $joining_location, $experience, $family_contact,
         $family_relation, $resume, $id_proof, $address_proof, $education_docs, $pcc, $folderPath, $uid]);
 
-
-
     // Save as CSV
     $csvFile = "$folderPath/submission.csv";
     $csvData = [
