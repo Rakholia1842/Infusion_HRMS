@@ -1,11 +1,11 @@
 <?php
-$role = $_SESSION['user_role'] ?? '';
+$role = $_SESSION['department'] ?? '';
 $limitParam = isset($_GET['limit']) ? (int) $_GET['limit'] : 5;
 ?>
 
 <ul class="nav nav-pills flex-column mb-auto">
 
-    <?php if ($role === 'hr'): ?>
+    <?php if ($role === 'HR'): ?>
         <li class="nav-item fw-bold">Employee Onboarding</li>
         <ul class="nav nav-pills flex-column mb-auto ps-3">
             <li class="nav-item">
@@ -32,8 +32,8 @@ $limitParam = isset($_GET['limit']) ? (int) $_GET['limit'] : 5;
     <?php endif; ?>
 
 
-    <?php if ($role === 'admin'): ?>
-        <li class="nav-item fw-bold mt-3">Admin Panel</li>
+    <?php if ($role === 'Admin'): ?>
+        <li class="nav-item fw-bold mt-3">User Management
         <ul class="nav nav-pills flex-column mb-auto ps-3">
             <li class="nav-item">
                 <a href="?tab=users" class="nav-link <?= $currentTab === 'users' ? 'active' : 'link-dark' ?>">
@@ -50,16 +50,27 @@ $limitParam = isset($_GET['limit']) ? (int) $_GET['limit'] : 5;
                     <i class="fas fa-briefcase me-2"></i> Manage Designations
                 </a>
             </li>
+            
+        </ul>
+        </li>
+        <li class="nav-item fw-bold mt-3">Offer Letter Panel
+        <ul class="nav nav-pills flex-column mb-auto ps-3">
             <li class="nav-item">
                 <a href="?tab=templates" class="nav-link <?= $currentTab === 'templates' ? 'active' : 'link-dark' ?>">
+                    <i class="fas fa-file-alt me-2"></i> Manage Offer Fields
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="?tab=manage_offer" class="nav-link <?= $currentTab === 'manage_offer' ? 'active' : 'link-dark' ?>">
                     <i class="fas fa-file-alt me-2"></i> Manage Offer Templates
                 </a>
             </li>
         </ul>
+        </li>
     <?php endif; ?>
 
 
-    <?php if ($role === 'sales'): ?>
+    <?php if ($role === 'Sales'): ?>
         <li class="nav-item fw-bold">Employee Panel</li>
         <ul class="nav nav-pills flex-column mb-auto ps-3">
             <li class="nav-item">

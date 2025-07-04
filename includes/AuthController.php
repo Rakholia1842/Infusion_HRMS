@@ -12,7 +12,7 @@ if (isset($_POST['login'])) {
     if ($user && password_verify($password, $user['password'])) {
         $_SESSION['user_logged_in'] = true;
         $_SESSION['user_email'] = $user['email'];
-        $_SESSION['user_role'] = $user['department'];
+        $_SESSION['department'] = $user['department'];
         $_SESSION['user_uid'] = $user['uid'];
         $_SESSION['user_name'] = $user['name'];
 

@@ -10,23 +10,25 @@ if (!isset($_SESSION['user_logged_in'])) {
 
 
 
-$role = $_SESSION['user_role'] ?? '';
+$role = $_SESSION['department'] ?? '';
 
 $allowedTabs = [
-    'admin' => ['users', 'departments', 'designations', 'templates'],
-    'hr' => ['all', 'approved', 'active', 'createform'],
-    'sales' => ['profile', 'offerletter']
+    'Admin' => ['users', 'departments', 'designations', 'templates','manage_offer'],
+    'HR' => ['all', 'approved', 'active', 'createform', 'create_offer'],
+    'Sales' => ['profile', 'offerletter']
 ];
 
 // Define default tab for each role
 $defaultTabs = [
-    'admin' => 'users',
-    'hr' => 'all',
-    'sales' => 'profile'
+    'Admin' => 'users',
+    'HR' => 'all',
+    'Sales' => 'profile'
 ];
 
 // Determine current tab from URL or set default based on role
 $currentTab = $_GET['tab'] ?? ($defaultTabs[$role] ?? '');
+
+
 
 
 if (!in_array($currentTab, $allowedTabs[$role] ?? [])) {
@@ -35,10 +37,21 @@ if (!in_array($currentTab, $allowedTabs[$role] ?? [])) {
 }
 
 // Pagination & Data Fetching Logic (Same as you already have)
-$page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+// Sanitize and validate limit and page from GET
 $limit = isset($_GET['limit']) ? (int) $_GET['limit'] : 5;
-$offset = ($page - 1) * $limit;
 $limit = in_array($limit, [5, 10, 25, 100]) ? $limit : 5;
+
+$page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+$offset = ($page - 1) * $limit;
+
+// Count total rows for pagination
+$totalStmt1 = $pdo->query("SELECT COUNT(*) 
+    FROM offer_inputs oi
+    JOIN employee_submissions es ON oi.uid = es.uid
+    LEFT JOIN users us ON es.uid = us.uid");
+$totalRows1 = $totalStmt1->fetchColumn();
+
+
 
 
 $totalStmt = $pdo->query("SELECT COUNT(*) FROM employee_submissions");
@@ -61,15 +74,19 @@ $approvedRows = $stmt2->fetchAll(PDO::FETCH_ASSOC);
 
 if ($currentTab === 'approved') {
     $rowsToShow = $approvedRows;
+    $totalPages = ceil($totalRows1 / $limit);
 } elseif ($currentTab === 'active') {
     $rowsToShow = $approvedRows;
+    $totalPages = ceil($totalRows1 / $limit);
 } elseif ($currentTab === 'createform') {
     $rowsToShow = []; // <--- prevents the warning
+    $totalPages = ceil($totalRows1 / $limit);
 } else {
     $rowsToShow = $allRows;
+    $totalPages = ceil($totalRows / $limit);
 }
 
-$totalPages = ceil($totalRows / $limit);
+
 ?>
 
 <!DOCTYPE html>
@@ -88,7 +105,7 @@ $totalPages = ceil($totalRows / $limit);
 
         <!-- Sidebar -->
         <nav id="sidebarMenu" class="sidebar d-flex flex-column flex-shrink-0 p-3 bg-white border-end">
-            <a href="#" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+            <a href="dashboard" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
                 <span class="fs-5 fw-bold">Dashboard</span>
             </a>
             <hr>
@@ -132,12 +149,19 @@ $totalPages = ceil($totalRows / $limit);
                     case 'templates':
                         include 'partials/admin/admin-templates.php';
                         break;
+                    case 'manage_offer':
+                        include 'partials/admin/manage_offer_template.php';
+                        break;
                     case 'profile':
                         include 'partials/employee/employee-profile.php';
                         break;
                     case 'offerletter':
                         include 'partials/employee/employee-offerletter.php';
                         break;
+                    case 'create_offer':
+                        include 'partials/hr/offerletter.php';
+                        break;
+                    
                     default:
                         include 'partials/hr/dashboard_table.php';
                 }
@@ -154,6 +178,8 @@ $totalPages = ceil($totalRows / $limit);
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../assets/js/load_dropdowns.js"></script>
+    
 </body>
 
 </html>

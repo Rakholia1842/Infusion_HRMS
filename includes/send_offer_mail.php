@@ -4,6 +4,8 @@ require_once "../init.php";
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+$hr_name = $_SESSION['user_uid'];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $employeeId = $_POST['employee_id'] ?? null;
     
@@ -50,8 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->send();
 
         // Update status in DB (optional)
-        $update = $pdo->prepare("UPDATE offer_inputs SET email_status = 'sent' WHERE uid = ?");
-        $update->execute([$employeeId]);
+        $update = $pdo->prepare("UPDATE offer_inputs SET email_status = 'sent', hr_email_name = ? WHERE uid = ?");
+        $update->execute([$hr_name, $employeeId] );
 
         echo "✅ Offer letter sent successfully to {$employee['email']}";
         header("Location: ../public/dashboard?tab=approved&limit=5&success=1");

@@ -1,5 +1,18 @@
 <?php
 
+// Sanitize and validate limit and page from GET
+$limit = isset($_GET['limit']) ? (int) $_GET['limit'] : 5;
+$limit = in_array($limit, [5, 10, 25, 100]) ? $limit : 5;
+
+$page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+$offset = ($page - 1) * $limit;
+
+// Count total rows for pagination
+$totalStmt = $pdo->query("SELECT COUNT(*) FROM designations");
+$totalRows = $totalStmt->fetchColumn();
+$totalPages = ceil($totalRows / $limit);
+
+
 // Fetch users (simple version)
 $stmt = $pdo->query("SELECT id, title, created_at FROM designations ORDER BY created_at DESC");
 $designation = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -14,6 +27,17 @@ $designation = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <i class="fas fa-solid fa-plus me-1"></i> Add More
     </button>
 </div>
+<!-- Limit Filter -->
+        <form method="get" class="mb-3 d-flex align-items-center gap-2">
+    <input type="hidden" name="tab" value="<?= htmlspecialchars($currentTab) ?>">
+    <label class="me-2 mb-0">Show</label>
+    <select name="limit" class="form-select w-auto" onchange="this.form.submit()">
+        <?php foreach ([5, 10, 25, 100] as $opt): ?>
+            <option value="<?= $opt ?>" <?= $limit == $opt ? 'selected' : '' ?>><?= $opt ?></option>
+        <?php endforeach; ?>
+    </select>
+    <span class="ms-2">entries</span>
+</form>
 
 <!-- Users Table -->
 <div class="table-responsive">
@@ -49,6 +73,26 @@ $designation = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </tbody>
     </table>
 </div>
+
+
+    <!-- Pagination -->
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+            <li class="page-item <?= $page == $i ? 'active' : '' ?>">
+                <a class="page-link"
+                   href="?tab=<?= urlencode($currentTab) ?>&limit=<?= $limit ?>&page=<?= $i ?>">
+                   <?= $i ?>
+                </a>
+            </li>
+        <?php endfor; ?>
+            
+    </ul>
+    <p class="text-muted">
+    Showing <?= count($designation) ?> of <?= $totalRows ?> users.
+</p>
+</nav>
+
 </div>
 
 <!-- User Modal -->

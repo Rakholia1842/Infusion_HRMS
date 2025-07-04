@@ -1,8 +1,26 @@
 <?php
 
+// Sanitize and validate limit and page from GET
+$limit = isset($_GET['limit']) ? (int) $_GET['limit'] : 5;
+$limit = in_array($limit, [5, 10, 25, 100]) ? $limit : 5;
+
+$page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
+$offset = ($page - 1) * $limit;
+
+// Count total rows for pagination
+$totalStmt = $pdo->query("SELECT COUNT(*) FROM users");
+$totalRows = $totalStmt->fetchColumn();
+$totalPages = ceil($totalRows / $limit);
+
+require_once "../includes/utils/dropdowns_desig_depart.php";
+$departments = getDepartments($pdo);
+$designations = getDesignations($pdo);
+
 // Fetch users (simple version)
-$stmt = $pdo->query("SELECT uid, name, email, role, department, status, created_at FROM users ORDER BY created_at DESC");
+$stmt = $pdo->query("SELECT uid, name, email, role, department, status, created_at FROM users ORDER BY created_at DESC LIMIT $limit OFFSET $offset");
 $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
 ?>
 
 
@@ -13,6 +31,19 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <i class="fas fa-user-plus me-1"></i> Add User
     </button>
 </div>
+
+<!-- Limit Filter -->
+<form method="get" class="mb-3 d-flex align-items-center gap-2">
+    <input type="hidden" name="tab" value="<?= htmlspecialchars($currentTab) ?>">
+    <label class="me-2 mb-0">Show</label>
+    <select name="limit" class="form-select w-auto" onchange="this.form.submit()">
+        <?php foreach ([5, 10, 25, 100] as $opt): ?>
+            <option value="<?= $opt ?>" <?= $limit == $opt ? 'selected' : '' ?>><?= $opt ?></option>
+        <?php endforeach; ?>
+    </select>
+    <span class="ms-2">entries</span>
+</form>
+
 
 <!-- Users Table -->
 <div class="table-responsive">
@@ -63,88 +94,109 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </tbody>
     </table>
 </div>
+
+<!-- Pagination -->
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+            <li class="page-item <?= $page == $i ? 'active' : '' ?>">
+                <a class="page-link" href="?tab=<?= urlencode($currentTab) ?>&limit=<?= $limit ?>&page=<?= $i ?>">
+                    <?= $i ?>
+                </a>
+            </li>
+        <?php endfor; ?>
+
+    </ul>
+    <p class="text-muted">
+        Showing <?= count($users) ?> of <?= $totalRows ?> users.
+    </p>
+</nav>
+
+
+
 </div>
 
 <!-- User Modal -->
 <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <form method="POST" action="../includes/user_save.php" class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Add New User</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
+  <div class="modal-dialog modal-lg">
+    <form method="POST" action="../includes/user_save.php" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add New User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
 
-            <div class="modal-body">
-                <input type="hidden" name="uid" id="user_uid">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label>Name</label>
-                        <input name="name" class="form-control" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label>Email</label>
-                        <input type="email" name="email" class="form-control" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label>Password</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label>Designation</label>
-                        <input name="role" class="form-control" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label>Department</label>
-                        <select name="department" class="form-select" required>
-                            <option disabled selected>Select Options</option>
-                            <option value="hr">HR</option>
-                            <option value="admin">Admin</option>
-                            <option value="sales">Sales</option>
-                        </select>
-                    </div>
-                    <div class="col-md-3">
-                        <label>Status</label>
-                        <select name="status" class="form-select">
-                            <option disabled selected>Select Options</option>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
+      <div class="modal-body">
+        <input type="hidden" name="uid" id="user_uid">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label>Name</label>
+            <input name="name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label>Designation</label>
+            <select name="designation" class="form-select" required></select>
+          </div>
+          <div class="col-md-3">
+            <label>Department</label>
+            <select name="department" class="form-select" required></select>
+          </div>
+          <div class="col-md-3">
+            <label>Status</label>
+            <select name="status" class="form-select" required>
+              <option disabled selected>Select Options</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-            <div class="modal-footer">
-                <button class="btn btn-primary" name="save_user" type="submit">Save User</button>
-                <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
-            </div>
-        </form>
-    </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" name="save_user" type="submit">Save User</button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const userModal = document.getElementById('userModal');
-            userModal.addEventListener('show.bs.modal', function (event) {
-                const button = event.relatedTarget;
+<!-- Modal Switch Logic -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const userModal = document.getElementById('userModal');
+  userModal.addEventListener('show.bs.modal', function (event) {
+    const button = event.relatedTarget;
 
-                const uid = button.getAttribute('data-uid');
-                const name = button.getAttribute('data-name');
-                const email = button.getAttribute('data-email');
-                const role = button.getAttribute('data-role');
-                const department = button.getAttribute('data-department');
-                const status = button.getAttribute('data-status');
+    const uid = button.getAttribute('data-uid');
+    const name = button.getAttribute('data-name');
+    const email = button.getAttribute('data-email');
+    const role = button.getAttribute('data-role');
+    const department = button.getAttribute('data-department');
+    const status = button.getAttribute('data-status');
 
-                userModal.querySelector('#user_uid').value = uid || '';
-                userModal.querySelector('input[name="name"]').value = name || '';
-                userModal.querySelector('input[name="email"]').value = email || '';
-                userModal.querySelector('input[name="password"]').value = '';
-                userModal.querySelector('input[name="role"]').value = role || '';
-                userModal.querySelector('select[name="department"]').value = department || '';
-                userModal.querySelector('select[name="status"]').value = status || '';
+    userModal.querySelector('#user_uid').value = uid || '';
+    userModal.querySelector('input[name="name"]').value = name || '';
+    userModal.querySelector('input[name="email"]').value = email || '';
+    userModal.querySelector('input[name="password"]').value = '';
+    userModal.querySelector('select[name="designation"]').value = role || '';
+    userModal.querySelector('select[name="department"]').value = department || '';
+    userModal.querySelector('select[name="status"]').value = status || '';
 
-                userModal.querySelector('.modal-title').innerText = uid ? 'Edit User' : 'Add New User';
-            });
-        });
-    </script>
+    userModal.querySelector('.modal-title').innerText = uid ? 'Edit User' : 'Add New User';
+    console.log(department);
+    
+  });
+});
+</script>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="../assets/js/admin_deleteUser.js"></script>
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="../assets/js/admin_deleteUser.js"></script>
+<script src="../assets/js/load_dropdowns.js"></script>

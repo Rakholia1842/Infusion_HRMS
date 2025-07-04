@@ -5,10 +5,9 @@
             <input type="hidden" name="tab" value="<?= htmlspecialchars($currentTab) ?>">
             <label class="me-2 mb-0">Show</label>
             <select name="limit" class="form-select w-auto" onchange="this.form.submit()">
-                <option value="5" <?= $limit == 5 ? 'selected' : '' ?>>5</option>
-                <option value="10" <?= $limit == 10 ? 'selected' : '' ?>>10</option>
-                <option value="25" <?= $limit == 25 ? 'selected' : '' ?>>25</option>
-                <option value="100" <?= $limit == 100 ? 'selected' : '' ?>>100</option>
+                <?php foreach ([5, 10, 25, 100] as $opt): ?>
+                    <option value="<?= $opt ?>" <?= $limit == $opt ? 'selected' : '' ?>><?= $opt ?></option>
+                <?php endforeach; ?>
             </select>
             <span class="ms-2">entries</span>
         </form>
@@ -138,7 +137,7 @@
                 </table>
             </div>
 
-                                
+
 
         <?php else: ?>
             <h5 class="mb-3">All Employee Applications</h5>
@@ -223,15 +222,10 @@
                                 </td>
                                 <td>
                                     <?php if ($row['status'] == 'pending'): ?>
-                                        <form method="POST" action="offerletter" class="d-inline">
-                                            <input type="hidden" name="employee_id" value="<?= htmlspecialchars($row['uid']) ?>">
-                                            <input type="hidden" name="employee_email"
-                                                value="<?= htmlspecialchars($row['email']) ?>">
-                                            <input type="hidden" name="employee_name" value="<?= htmlspecialchars($row['name']) ?>">
-                                            <input type="hidden" name="joining_location"
-                                                value="<?= htmlspecialchars($row['joining_location']) ?>">
-                                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
-                                        </form>
+                                           <a href="dashboard?tab=create_offer&uid=<?= $row['uid'] ?>"
+                                            class="btn btn-success btn-sm">Approve
+                                        </a>
+
                                         <form action="../includes/reject_application.php" method="POST" class="d-inline">
                                             <input type="hidden" name="employee_id" value="<?= htmlspecialchars($row['uid']) ?>">
                                             <button type="submit" class="btn btn-danger btn-sm"
@@ -260,8 +254,12 @@
     <ul class="pagination justify-content-center">
         <?php for ($i = 1; $i <= $totalPages; $i++): ?>
             <li class="page-item <?= $page == $i ? 'active' : '' ?>">
-                <a class="page-link" href="?tab=<?= $currentTab ?>&limit=<?= $limit ?>&page=<?= $i ?>"><?= $i ?></a>
+                <a class="page-link" href="?tab=<?= urlencode($currentTab) ?>&limit=<?= $limit ?>&page=<?= $i ?>">
+                    <?= $i ?>
+                </a>
             </li>
         <?php endfor; ?>
+
     </ul>
+
 </nav>

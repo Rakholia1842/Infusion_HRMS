@@ -1,6 +1,8 @@
 <?php
 require_once "../init.php";
 
+$hr_name = $_SESSION['user_uid'];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employeeId'], $_POST['filename'], $_POST['employeeName'], $_POST['designation'], $_POST['department'], $_POST['salary'], $_POST['employmentType'], $_POST['tenure'], $_POST['startDate'])) {
     $employeeId = $_POST['employeeId'];
     $filename = $_POST['filename'];
@@ -16,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employeeId'], $_POST[
 
         // Update offer_inputs table
 $stmt = $pdo->prepare("INSERT INTO offer_inputs (
-    uid,  designation, department, salary, employment_type, contract_tenure, joining_date, offer_letter_path, email_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')");
+    uid,  designation, department, salary, employment_type, contract_tenure, joining_date, offer_letter_path, hr_offer_name, email_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')");
 
 $stmt->execute([
     $employeeId,
@@ -26,7 +28,8 @@ $stmt->execute([
     $employmentType,
     $tenure,
     $startDate,
-    $filename
+    $filename,
+    $hr_name
 ]);
 
     // Update employee_submissions table
