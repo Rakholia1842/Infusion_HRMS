@@ -13,7 +13,7 @@ if (!isset($_SESSION['user_logged_in'])) {
 $role = $_SESSION['department'] ?? '';
 
 $allowedTabs = [
-    'Admin' => ['users', 'departments', 'designations', 'templates','manage_offer'],
+    'Admin' => ['users', 'departments', 'designations', 'templates', 'manage_offer', 'create-form', 'build-form', 'manage-form', 'preview_response_form', 'customform', 'viewform'],
     'HR' => ['all', 'approved', 'active', 'createform', 'create_offer'],
     'Sales' => ['profile', 'offerletter']
 ];
@@ -94,7 +94,7 @@ if ($currentTab === 'approved') {
 
 <head>
     <meta charset="UTF-8">
-    <title>HR Dashboard</title>
+    <title><?php echo $_SESSION['department']; ?> Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link href="../assets/css/dashboard.css" rel="stylesheet">
@@ -105,8 +105,9 @@ if ($currentTab === 'approved') {
 
         <!-- Sidebar -->
         <nav id="sidebarMenu" class="sidebar d-flex flex-column flex-shrink-0 p-3 bg-white border-end">
-            <a href="dashboard" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
-                <span class="fs-5 fw-bold">Dashboard</span>
+            <a href="dashboard"
+                class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+                <span class="fs-5 fw-bold"><?php echo $_SESSION['department']; ?> Dashboard</span>
             </a>
             <hr>
             <!-- Dynamic Sidebar -->
@@ -134,6 +135,9 @@ if ($currentTab === 'approved') {
 
                 <?php
                 switch ($currentTab) {
+                    case 'create_offer':
+                        include 'partials/hr/offerletter.php';
+                        break;
                     case 'createform':
                         include 'partials/hr/onboarding-form.php';
                         break;
@@ -152,16 +156,31 @@ if ($currentTab === 'approved') {
                     case 'manage_offer':
                         include 'partials/admin/manage_offer_template.php';
                         break;
+                    case 'create-form':
+                        include 'partials/admin/create-form.php';
+                        break;
+                    case 'build-form':
+                        include 'partials/admin/form-builder.php';
+                        break;
+                    case 'manage-form':
+                        include 'partials/admin/manage_forms.php';
+                        break;
+                    case 'preview_response_form':
+                        include 'partials/admin/preview_response_form.php';
+                        break;
                     case 'profile':
                         include 'partials/employee/employee-profile.php';
                         break;
                     case 'offerletter':
                         include 'partials/employee/employee-offerletter.php';
                         break;
-                    case 'create_offer':
-                        include 'partials/hr/offerletter.php';
+                    case 'customform':
+                        include 'partials/all/fill_custom_form.php';
                         break;
-                    
+                    case 'viewform':
+                        include 'partials/all/view_form_responses.php';
+                        break;
+
                     default:
                         include 'partials/hr/dashboard_table.php';
                 }
@@ -170,7 +189,7 @@ if ($currentTab === 'approved') {
 
 
 
-                
+
 
             </main>
         </div>
@@ -179,7 +198,8 @@ if ($currentTab === 'approved') {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../assets/js/load_dropdowns.js"></script>
-    
+    <script src="../assets/js/load_checkbox.js"></script>
+
 </body>
 
 </html>

@@ -13,6 +13,7 @@ if (isset($_POST['login'])) {
         $_SESSION['user_logged_in'] = true;
         $_SESSION['user_email'] = $user['email'];
         $_SESSION['department'] = $user['department'];
+        $_SESSION['designation'] = $user['role'];
         $_SESSION['user_uid'] = $user['uid'];
         $_SESSION['user_name'] = $user['name'];
 

@@ -144,7 +144,7 @@ if (!empty($templateId) && is_numeric($templateId)) {
 </head>
 
 <body class="bg-light">
-    <div class="container mt-5">
+    <div class="container mt-5" style="margin-bottom: 20px; ">
         <h2><?= $templateId ? "Edit" : "Create New" ?> Offer Letter Template</h2>
         <form method="POST">
             <div class="mb-3">

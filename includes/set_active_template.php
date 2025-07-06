@@ -8,9 +8,9 @@ if (!isset($_SESSION['user_logged_in']) || $_SESSION['department'] !== 'Admin') 
 
 
 // this is for delete the template 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['template_id']) && isset($_POST['delete'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_id']) && isset($_POST['delete'])) {
     // Sanitize and validate input
-    $templateId = filter_var($_POST['template_id'], FILTER_VALIDATE_INT);
+    $templateId = filter_var($_POST['form_id'], FILTER_VALIDATE_INT);
 
     if ($templateId === false || $templateId <= 0) {
         die("Invalid template ID.");
@@ -33,8 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['template_id']) && iss
     exit;
 }
 // this is to activatethe template 
-elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['template_id'])) {
-    $templateId = $_POST['template_id'];
+elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_id'])) {
+    $templateId = $_POST['form_id'];
 
     if (!is_numeric($templateId)) {
         die("Invalid template ID.");

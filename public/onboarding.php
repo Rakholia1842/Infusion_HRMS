@@ -35,9 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $family_contact = $_POST['family_contact'];
     $family_relation = $_POST['family_relation'];
 
+
+    $currentDate = date("d_m_Y");
+
     // Create unique folder
-    $uploadDir = '../uploads/' ;
-    $folderName = $uid . '_' . preg_replace('/\s+/', '_', $name);
+    $uploadDir = '../uploads/onboarding_form' ;
+    $folderName = $currentDate . $uid . '_' . preg_replace('/\s+/', '_', $name);
     $folderPath = $uploadDir . $folderName;
     mkdir($folderPath, 0777, true);
 
