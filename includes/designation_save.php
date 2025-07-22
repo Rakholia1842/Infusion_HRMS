@@ -2,7 +2,7 @@
 require_once "../init.php";
 
 // Ensure only admin can access this file
-if (!isset($_SESSION['user_logged_in']) || $_SESSION['user_role'] !== 'admin') {
+if (!isset($_SESSION['user_logged_in']) || $_SESSION['department'] !== 'Admin') {
     header("Location: ../public/login.php");
     exit;
 }

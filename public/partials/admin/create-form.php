@@ -11,6 +11,16 @@
     <div class="bg-white p-4 rounded shadow-sm">
       <h4>📝 Form Metadata</h4>
       <div class="row mb-3">
+        <div class="col-md-12">
+          <label class="form-label">Form Title</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Description</label>
+          <input type="text" name="description" class="form-control" required>
+        </div>
+      </div>
+      <div class="row mb-3">
         <div class="col-md-6">
           <label class="form-label">Form Title</label>
           <input type="text" name="title" class="form-control" required>

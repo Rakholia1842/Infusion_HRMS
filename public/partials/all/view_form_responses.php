@@ -3,6 +3,8 @@
 
 $formId = $_GET['id'] ?? null;
 
+
+
 if (!$formId) {
     echo "<div class='alert alert-danger'>Form ID not provided.</div>";
     return;
@@ -24,7 +26,7 @@ $responseStmt = $pdo->prepare("
     FROM custom_form_responses r
     JOIN users u ON r.uid = u.uid
     WHERE r.form_id = ?
-    ORDER BY r.uid, r.field_id
+    ORDER BY r.submitted_at DESC, r.uid, r.field_id
 ");
 $responseStmt->execute([$formId]);
 $responses = $responseStmt->fetchAll(PDO::FETCH_ASSOC);
@@ -62,7 +64,7 @@ foreach ($responses as $row) {
                             <?php
                             $val = $entry['responses'][$f['id']] ?? '';
                             if ($f['field_type'] === 'file' && $val) {
-                                $val = "<a href='../uploads/forms/{$formId}/{$val}' target='_blank'>Download</a>";
+                                $val = "<a href='../{$formId}/{$val}' target='_blank'>Download</a>";
                             }
                             ?>
                             <td><?= $val ?: '-' ?></td>

@@ -119,7 +119,8 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <!-- User Modal -->
 <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
-    <form method="POST" action="../includes/user_save.php" class="modal-content">
+    <form method="POST" action="..\includes\user_save.php" class="modal-content">
+      
       <div class="modal-header">
         <h5 class="modal-title">Add New User</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>

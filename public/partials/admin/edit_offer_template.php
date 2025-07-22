@@ -68,45 +68,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute();
     $isActive = isset($_POST['is_active']) ? 1 : 0;
 
-// Execute active template count check
-$stmt = $pdo->prepare("SELECT id FROM offer_templates WHERE is_active = 1");
-$stmt->execute();
-$activeCount = $stmt->rowCount();
+    // Execute active template count check
+    $stmt = $pdo->prepare("SELECT id FROM offer_templates WHERE is_active = 1");
+    $stmt->execute();
+    $activeCount = $stmt->rowCount();
 
-if (!empty($templateId) && is_numeric($templateId)) {
-    if ($isActive == 1) {
-        // Activate this template and deactivate others
-        $pdo->beginTransaction();
+    if (!empty($templateId) && is_numeric($templateId)) {
+        if ($isActive == 1) {
+            // Activate this template and deactivate others
+            $pdo->beginTransaction();
 
-        $pdo->query("UPDATE offer_templates SET is_active = 0");
+            $pdo->query("UPDATE offer_templates SET is_active = 0");
 
-        $stmt = $pdo->prepare("UPDATE offer_templates SET name = ?, version = ?, html = ?, is_active = 1, created_by = ? WHERE id = ?");
-        $stmt->execute([$name, $version, $html, $userId, $templateId]);
-
-        $pdo->commit();
-    } else {
-        // Check if this is the last active template
-        $stmt = $pdo->prepare("SELECT COUNT(*) FROM offer_templates WHERE is_active = 1 AND id != ?");
-        $stmt->execute([$templateId]);
-        $othersActive = $stmt->fetchColumn();
-
-        if ($othersActive > 0) {
-            $stmt = $pdo->prepare("UPDATE offer_templates SET name = ?, version = ?, html = ?, is_active = 0, created_by = ? WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE offer_templates SET name = ?, version = ?, html = ?, is_active = 1, created_by = ? WHERE id = ?");
             $stmt->execute([$name, $version, $html, $userId, $templateId]);
-        } else {
-            header("Location: ../../dashboard?tab=manage_offer&fail=saved");
-            exit;
-        }
-    }
-} else {
-    // Insert new template — force it to be active if no active ones exist
-    if ($activeCount == 0) {
-        $isActive = 1;
-    }
 
-    $stmt = $pdo->prepare("INSERT INTO offer_templates (name, version, html, is_active, created_by, created_at) VALUES (?, ?, ?, ?, ?, NOW())");
-    $stmt->execute([$name, $version, $html, $isActive, $userId]);
-}
+            $pdo->commit();
+        } else {
+            // Check if this is the last active template
+            $stmt = $pdo->prepare("SELECT COUNT(*) FROM offer_templates WHERE is_active = 1 AND id != ?");
+            $stmt->execute([$templateId]);
+            $othersActive = $stmt->fetchColumn();
+
+            if ($othersActive > 0) {
+                $stmt = $pdo->prepare("UPDATE offer_templates SET name = ?, version = ?, html = ?, is_active = 0, created_by = ? WHERE id = ?");
+                $stmt->execute([$name, $version, $html, $userId, $templateId]);
+            } else {
+                header("Location: ../../dashboard?tab=manage_offer&fail=saved");
+                exit;
+            }
+        }
+    } else {
+        // Insert new template — force it to be active if no active ones exist
+        if ($activeCount == 0) {
+            $isActive = 1;
+        }
+
+        $stmt = $pdo->prepare("INSERT INTO offer_templates (name, version, html, is_active, created_by, created_at) VALUES (?, ?, ?, ?, ?, NOW())");
+        $stmt->execute([$name, $version, $html, $isActive, $userId]);
+    }
 
 
 
@@ -165,6 +165,19 @@ if (!empty($templateId) && is_numeric($templateId)) {
                             [<?= strtoupper($field['field_key']) ?>]
                         </button>
                     <?php endforeach; ?>
+                    <!-- Default placeholder -->
+                    <button type="button" class="btn btn-sm btn-outline-primary me-2 mb-2"
+                        onclick="insertPlaceholder('[<?= strtoupper('employee_email') ?>]')">
+                        [<?= strtoupper('employee_email') ?>]
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary me-2 mb-2"
+                        onclick="insertPlaceholder('[<?= strtoupper('employee_name') ?>]')">
+                        [<?= strtoupper('employee_name') ?>]
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary me-2 mb-2"
+                        onclick="insertPlaceholder('[<?= strtoupper('joining_location') ?>]')">
+                        [<?= strtoupper('joining_location') ?>]
+                    </button>
                 </div>
             </div>
 

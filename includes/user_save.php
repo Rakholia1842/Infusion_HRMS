@@ -2,7 +2,8 @@
 require_once "../init.php";
 
 // Ensure only admin can access this file
-if (!isset($_SESSION['user_logged_in']) || $_SESSION['user_role'] !== 'admin') {
+if (!isset($_SESSION['user_logged_in']) || $_SESSION['designation'] == 'Admin') {
+    
     header("Location: ../public/login.php");
     exit;
 }
@@ -14,12 +15,14 @@ if (isset($_POST['save_user'])) {
     $uid = isset($_POST['uid']) ? $_POST['uid'] : null;
     $name = trim($_POST['name']);
     $email = trim($_POST['email']);
-    $password = $_POST['password'];
+    $password = trim($_POST['password']);
+
+
     $designation = $_POST['designation'];
     $department = $_POST['department'];
     $status = $_POST['status'];
 
-    // die( 'user Inputs' . 'UID' . $uid . 'name' . $name . 'email' . $email . 'password' . $password . 'role' . $designation . 'department' . $department . 'Status' . $status);
+
 
     // Check for required fields
     if (!$name || !$email || !$designation || !$department || !$status || (!$uid && !$password)) {
@@ -33,6 +36,7 @@ if (isset($_POST['save_user'])) {
         if (!empty($password)) {
             // Case 2: Password is provided → hash it
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+            
         } else {
             // Case 1: Password is not provided → do not change
             $passwordHash = null;
