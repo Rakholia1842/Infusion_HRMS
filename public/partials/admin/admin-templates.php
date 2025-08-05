@@ -2,81 +2,13 @@
 
 require_once "../init.php";
 
-
 if (!isset($_SESSION['user_logged_in'])) {
     header("Location: login");
     exit;
 }
 
-// Define permanent fields that cannot be deleted or renamed
 
-$permanent_fields = [
-    'designation',
-    'department',
-    'salary',
-    'employment_type',
-    'tenure',
-    'start_date'
-];
 
-// Insert permanent fields if not already present
-foreach ($permanent_fields as $field_key) {
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM offer_letter_fields WHERE field_key = ?");
-    $stmt->execute([$field_key]);
-    if ($stmt->fetchColumn() == 0) {
-        $label = ucfirst(str_replace('_', ' ', $field_key));
-        $input_type = $field_key === 'start_date' ? 'date' : 'text';
-        
-        $pdo->prepare("INSERT INTO offer_letter_fields (field_key, label, input_type, is_required, is_active) VALUES (?, ?, ?, 1, 1)")
-            ->execute([$field_key, $label, $input_type]);
-    }
-}
-
-// Handle insert/update
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_field'])) {
-    $field_key = $_POST['field_key'];
-    $label = $_POST['label'];
-    $input_type = $_POST['input_type'];
-    $options = $_POST['options'] ?? '';
-    $is_active = isset($_POST['is_active']) ? 1 : 0;
-    $id = $_POST['field_id'] ?? null;
-
-        
-
-    if ($id) {
-        $stmt = $pdo->prepare("SELECT field_key FROM offer_letter_fields WHERE id = ?");
-        $stmt->execute([$id]);
-        $existing = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (in_array($existing['field_key'], $permanent_fields)) {
-            $stmt = $pdo->prepare("UPDATE offer_letter_fields SET label=? WHERE id=?");
-            $stmt->execute([$label, $id]);
-        } else {
-            $stmt = $pdo->prepare("UPDATE offer_letter_fields SET field_key=?, label=?, input_type=?, options=?, is_active=? WHERE id=?");
-            $stmt->execute([$field_key, $label, $input_type, $options, $is_active, $id]);
-        }
-    } else {
-        if (!in_array($field_key, $permanent_fields)) {
-            $stmt = $pdo->prepare("INSERT INTO offer_letter_fields (field_key, label, input_type, options, is_required, is_active) VALUES (?, ?, ?, ?, 0, ?)");
-            $stmt->execute([$field_key, $label, $input_type, $options, $is_active]);
-        }
-    }
-    header("Location: dashboard?tab=templates");
-    exit;
-}
-
-// Delete
-if (isset($_GET['delete_field'])) {
-    $id = (int) $_GET['delete_field'];
-    $stmt = $pdo->prepare("SELECT field_key FROM offer_letter_fields WHERE id = ?");
-    $stmt->execute([$id]);
-    $field = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($field && !in_array($field['field_key'], $permanent_fields)) {
-        $pdo->prepare("DELETE FROM offer_letter_fields WHERE id = ?")->execute([$id]);
-    }
-    header("Location: dashboard?tab=templates");
-    exit;
-}
 
 // Fetch fields
 $stmt = $pdo->query("SELECT * FROM offer_letter_fields ORDER BY id DESC");
@@ -185,15 +117,11 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
 </div>
 
-
-
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('fieldModal');
     const tenureInput = document.getElementById('tenureInput');
     const inputTypeSelect = document.getElementById('input_type');
-
     const fieldKeyGroup = document.getElementById('field_key').closest('.mb-3');
     const inputTypeGroup = document.getElementById('input_type').closest('.mb-3');
     const optionsGroup = document.getElementById('tenureInput');
@@ -206,7 +134,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function toggleOptionsField(value) {
         optionsGroup.style.display = value === 'select' ? 'block' : 'none';
     }
-
     modal.addEventListener('show.bs.modal', function (event) {
         const btn = event.relatedTarget;
         const fieldKey = btn.getAttribute('data-field_key') || '';
@@ -231,7 +158,6 @@ document.addEventListener('DOMContentLoaded', function () {
         optionsGroup.style.display = isPermanent ? 'none' : (inputType === 'select' ? 'block' : 'none');
         activeGroup.style.display = isPermanent ? 'none' : 'block';
     });
-
     inputTypeSelect.addEventListener('change', function () {
         toggleOptionsField(this.value);
     });

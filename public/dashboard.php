@@ -1,5 +1,6 @@
 <?php
 require_once "../init.php";
+require_once "../includes/functions.php";
 if (!isset($_SESSION['user_logged_in'])) {
     header("Location: login");
     exit;
@@ -62,29 +63,6 @@ if ($currentTab === 'approved') {
     $rowsToShow = $allRows;
     $totalPages = ceil($totalRows / $limit);
 }
-
-// onboarding-form.php
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_token'])) {
-    $form_name = $_POST['form_name'];
-    $form_time = $_POST['form_time'];
-    $email = $_POST['candidate_email'] ?? '';
-    $token = bin2hex(random_bytes(16));
-    $issued_at = date('Y-m-d H:i:s');
-    $expires_at = date('Y-m-d H:i:s', strtotime('+' . $form_time . ' hours'));
-    $stmt = $pdo->prepare("INSERT INTO onboarding_tokens (form_name, token, issued_to_email, issued_at, expires_at) VALUES (:form_name, :token, :email, :issued_at, :expires_at)");
-    $stmt->execute([
-        ':form_name' => $form_name,
-        ':token' => $token,
-        ':email' => $email,
-        ':issued_at' => $issued_at,
-        ':expires_at' => $expires_at
-    ]);
-    // Redirect to prevent form resubmission
-    header("Location: dashboard?tab=createform&success=2");
-    exit;
-}
-
-
 ?>
 
 <!DOCTYPE html>

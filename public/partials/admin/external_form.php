@@ -7,12 +7,11 @@
     // Fetch all users
     $users = $pdo->query("SELECT uid, name, email FROM users WHERE status = 'active'")->fetchAll(PDO::FETCH_ASSOC);
 
-
     ?>
     <head>
 
-  <!-- Include jQuery FIRST -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <!-- Include jQuery FIRST -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
@@ -82,8 +81,7 @@
                 </select>
             </div>
 
-        
-        <div class="row mb-3">
+            <div class="row mb-3">
             <div class="col-md-6">
             <label class="mt-2 fw-bold">Designations</label>
             <div id="responseDesignationCheckboxContainer"></div>

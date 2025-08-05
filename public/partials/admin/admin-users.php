@@ -23,8 +23,6 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-
-
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2>Manage Users</h2>
     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal">
@@ -83,7 +81,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             Edit
                         </button>
 
-                        <button class="btn btn-sm btn-outline-danger delete-user-btn" data-uid="<?= $user['uid'] ?>">
+                        <button class="btn btn-sm btn-outline-danger delete-user-btn" data-uid="<?= $user['uid'] ?>" onclick="return confirm('Are you sure?')">
                             Delete
                         </button>
 

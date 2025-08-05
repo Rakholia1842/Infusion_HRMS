@@ -55,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $resume = saveFile('resume', $folderPath);
+    $experience_doc = saveFile('resume', $folderPath);
     $id_proof = saveFile('id_proof', $folderPath);
     $address_proof = saveFile('address_proof', $folderPath);
     $education_docs = saveFile('education_docs', $folderPath);
@@ -63,10 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Save to DB
     $stmt = $pdo->prepare("INSERT INTO employee_submissions 
         (name, email, mobile, dob, joining_location, experience, family_contact, family_relation,
-         resume, id_proof, address_proof, education_docs, pcc, folder_path, uid, status) 
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,  ?, 'pending')");
+         resume, experience_doc,id_proof, address_proof, education_docs, pcc, folder_path, uid, status) 
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,  ?, 'pending')");
     $stmt->execute([$name, $email, $mobile, $dob, $joining_location, $experience, $family_contact,
-        $family_relation, $resume, $id_proof, $address_proof, $education_docs, $pcc, $folderPath, $uid]);
+        $family_relation, $resume, $experience_doc,  $id_proof, $address_proof, $education_docs, $pcc, $folderPath, $uid]);
 
 
 
@@ -161,25 +162,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </select>
             </div>
         </div>
-        <div class="mb-3">
+        <div class="row mb-3">
+            <div class="col-md-6">
             <label class="form-label">Upload Resume (Upload .doc, .docx or .pdf)</label>
             <input required type="file" name="resume" accept=".doc,.docx,.pdf" class="form-control">
+            </div>
+            <div class="col-md-6">
+            <label class="form-label">Upload Experience Letter (Upload .doc, .docx or .pdf)</label>
+            <input required type="file" name="experience_doc" accept=".doc,.docx,.pdf" class="form-control">
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Upload ID Proof</label>
-            <input required type="file" name="id_proof" accept="image/png, image/jpeg, .pdf, .doc, .docx" class="form-control">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Upload Address Proof</label>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Upload ID Proof</label>
+            <input required type="file" name="id_proof" accept="image/png, image/jpeg, .pdf, .doc, .docx" class="form-control">    
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Upload Address Proof</label>
             <input required type="file" name="address_proof" accept="image/png, image/jpeg, .pdf, .doc, .docx" class="form-control">
+            </div>
+            
         </div>
-        <div class="mb-3">
-            <label class="form-label">Upload Educational Documents (ZIP)</label>
-            <input required type="file" name="education_docs" accept=".zip, .7z" class="form-control">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Police Clearance Certificate (PCC)</label>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Upload Educational Documents (ZIP)</label>
+            <input required type="file" name="education_docs" accept=".zip, .7z" class="form-control">    
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Police Clearance Certificate (PCC)</label>
             <input required type="file" name="pcc" accept="image/png, image/jpeg, .pdf, .doc, .docx" class="form-control">
+            </div>
+            
         </div>
         
         <button type="submit" class="btn btn-primary">Submit Form</button>

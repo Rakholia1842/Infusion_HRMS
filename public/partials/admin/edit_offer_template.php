@@ -22,7 +22,6 @@ if ($templateId) {
     $stmt = $pdo->prepare("SELECT * FROM offer_templates WHERE id = ?");
     $stmt->execute([$templateId]);
     $template = $stmt->fetch(PDO::FETCH_ASSOC);
-
     if (!$template) {
         die("Template not found.");
     }
@@ -52,11 +51,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $version = $oldVersion;
     }
-
-
-
-
-
 
     $userId = $_SESSION['user_uid'] ?? null; // store from session
 
