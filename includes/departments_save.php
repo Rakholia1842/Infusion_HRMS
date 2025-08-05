@@ -2,7 +2,7 @@
 require_once "../init.php";
 
 // Ensure only admin can access this file
-if (!isset($_SESSION['user_logged_in']) || $_SESSION['user_role'] !== 'admin') {
+if (!isset($_SESSION['user_logged_in']) || $_SESSION['department'] !== 'Admin') {
     header("Location: ../public/login.php");
     exit;
 }
@@ -12,11 +12,9 @@ if (isset($_POST['save_user'])) {
     $id = isset($_POST['uid']) ? $_POST['uid'] : null;
     $role = $_POST['departments'];
 
-
     // Check for required fields
     if (!$role) {
         header("Location: ../public/dashboard?tab=departments&fail=4");
-
         exit;
     }
 

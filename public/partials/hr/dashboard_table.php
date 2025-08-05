@@ -11,7 +11,6 @@
             </select>
             <span class="ms-2">entries</span>
         </form>
-
         <?php if ($currentTab === 'approved'): ?>
             <h5 class="mb-3">Approved Employees</h5>
             <div class="table-responsive">
@@ -193,37 +192,38 @@
                                             <li><?= $fileName ?></li>
                                         </a>
 
+
                                         <!-- File Modal -->
                                         <div class="modal fade" id="fileModal_<?= $fileId ?>" tabindex="-1" aria-hidden="true">
                                             <div class="modal-dialog modal-xl modal-dialog-centered">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h5 class="modal-title">
-                                                            <?= $fileName ?>
-                                                        </h5>
+                                                        <h5 class="modal-title"><?= htmlspecialchars($fileName) ?></h5>
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                                     </div>
-                                                    <div class="modal-body">
-                                                        <?php if (preg_match('/\.(pdf|jpg|jpeg|png)$/i', $file)): ?>
-                                                            <iframe src="<?= $file ?>" width="100%" height="500px"></iframe>
+                                                    <div class="modal-body text-center">
+                                                        <?php if (preg_match('/\.pdf$/i', $file)): ?>
+                                                            <iframe src="<?= htmlspecialchars($file) ?>" width="100%"
+                                                                height="500px"></iframe>
                                                         <?php elseif (preg_match('/\.(jpg|jpeg|png)$/i', $file)): ?>
-                                                            <img src="<?= $file ?>" class="img-fluid w-100 h-auto"
-                                                                style="object-fit: contain; max-height: 90vh;" alt="<?= $fileName ?>">
+                                                            <img src="<?= htmlspecialchars($file) ?>" class="img-fluid"
+                                                                style="max-height: 90vh; object-fit: contain;"
+                                                                alt="<?= htmlspecialchars($fileName) ?>">
                                                         <?php else: ?>
-                                                            <p>Preview not available. <a href="<?= $file ?>"
-                                                                    target="_blank">Download</a></p>
+                                                            <p>Preview not available for this file type.</p>
+                                                            <a href="<?= htmlspecialchars($file) ?>" target="_blank"
+                                                                class="btn btn-outline-primary">Download</a>
                                                         <?php endif; ?>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-
                                     <?php endforeach; ?>
                                 </td>
                                 <td>
                                     <?php if ($row['status'] == 'pending'): ?>
-                                           <a href="dashboard?tab=create_offer&uid=<?= $row['uid'] ?>"
-                                            class="btn btn-success btn-sm">Approve
+                                        <a href="dashboard?tab=create_offer&uid=<?= $row['uid'] ?>"
+                                            class="btn btn-success btn-sm" onclick="return confirm('Approve this application?');">Approve
                                         </a>
 
                                         <form action="../includes/reject_application.php" method="POST" class="d-inline">

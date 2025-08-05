@@ -44,7 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
     die("❌ No active offer letter template found. Please contact Admin.");
   }
 
-
   $template = str_replace(
     ['[EMPLOYEE_NAME]', '[DESIGNATION]', '[DEPARTMENT]', '[SALARY]', '[EMPLOYMENT_TYPE]', '[START_DATE]', '[TENURE]', '[Location]'],
     [$employeeName, $designation, $department, $salary, $employmentType, $startDate, $tenure, $location],

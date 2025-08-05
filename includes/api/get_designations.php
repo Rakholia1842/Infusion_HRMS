@@ -8,6 +8,8 @@ if (!isset($_SESSION['user_logged_in'])) {
     exit;
 }
 
-$stmt = $pdo->query("SELECT title FROM designations ORDER BY title ASC");
-$designations = $stmt->fetchAll(PDO::FETCH_COLUMN);
+// Fetch both ID and title
+$stmt = $pdo->query("SELECT id, title FROM designations ORDER BY title ASC");
+$designations = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 echo json_encode($designations);

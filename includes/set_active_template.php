@@ -32,6 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['template_id']) && iss
     header("Location: ../public/dashboard.php?tab=manage_offer&success=deleted");
     exit;
 }
+
+
 // this is to activatethe template 
 elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['template_id'])) {
     $templateId = $_POST['template_id'];
