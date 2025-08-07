@@ -1,6 +1,6 @@
 <?php
 $host = "localhost";
-$db = "u751402991_hrms";
+$db = "u751402991_HRMS";
 $user = "u751402991_root";
 $pass = "1254@Asdxz";
 
