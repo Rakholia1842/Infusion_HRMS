@@ -114,7 +114,7 @@ $users = $pdo->query("SELECT uid, name, email FROM users WHERE status = 'active'
                         <td>
                             <a href="dashboard?tab=preview_response_form&form_id=<?= $form_id ?>"
                                 class="btn btn-sm btn-outline-primary mb-1">👁️ Preview</a>
-                            <form method="POST" action="../includes/delete_form_template.php" style="display:inline;">
+                            <form method="POST" action="../../includes/delete_form_template.php" style="display:inline;">
                                 <input type="hidden" name="form_id" value="<?= $form['id'] ?>">
                                 <input type="hidden" name="delete" value="delete">
                                 <button type="submit" class="btn btn-outline-danger btn-sm"
@@ -170,7 +170,7 @@ $users = $pdo->query("SELECT uid, name, email FROM users WHERE status = 'active'
                                 data-bs-target="#userModal" data-formid="<?= $form['id'] ?>">
                                 ✏️ Edit Viewers
                             </button>
-                            <form method="POST" action="../includes/delete_extform_template.php" style="display:inline;">
+                            <form method="POST" action="../../includes/delete_extform_template.php" style="display:inline;">
                                 <input type="hidden" name="form_id" value="<?= $form['id'] ?>">
                                 <input type="hidden" name="delete" value="delete">
                                 <button type="submit" class="btn btn-outline-danger btn-sm"
