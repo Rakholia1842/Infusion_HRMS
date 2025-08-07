@@ -1,8 +1,8 @@
 <?php
 $host = "localhost";
-$db = "employee_management_hrms";
-$user = "root";
-$pass = "";
+$db = "u751402991_hrms";
+$user = "u751402991_root";
+$pass = "1254@Asdxz";
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
