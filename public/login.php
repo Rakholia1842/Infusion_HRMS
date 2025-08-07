@@ -6,6 +6,8 @@ if (isset($_SESSION['user_logged_in'])) {
     exit;
 }
 require_once "../includes/AuthController.php";
+
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -29,7 +31,7 @@ require_once "../includes/AuthController.php";
 
 <div class="container mt-5">
     <h3 class="mb-3">Login</h3>
-    <form method="POST" action="../public/login.php">
+    <form method="POST" action="login.php">
         <div class="mb-3">
             <label>Email</label>
             <input type="email" name="email" class="form-control" required>
