@@ -1,74 +1,73 @@
-# HR Management System - Employee Onboarding
 
-## 📝 Project Overview
-A PHP-based employee onboarding system that streamlines the process of collecting and managing new employee information and documents.
-![UnityOne HRMS]([[relative/path/in/repository/to/image.svg](https://www.canva.com/design/DAG4R9N7SN0/5jvVcI3njraflSM6KC67MA/edit?utm_content=DAG4R9N7SN0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)](https://www.canva.com/design/DAG4R9N7SN0/5jvVcI3njraflSM6KC67MA/edit?utm_content=DAG4R9N7SN0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton))
+# 🌟 HR Management System - Employee Onboarding
 
+[![View Canva Design](https://github.com/user-attachments/assets/example-thumbnail-id)](https://www.canva.com/design/DAG4R9N7SN0/2hWscUUy6QewW4kaxQOsTQ/view?utm_content=DAG4R9N7SN0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h68df8d43b1)
 
-## 🌟 Features
+> 🧑‍💼 A PHP-based Employee Onboarding System that simplifies collecting, organizing, and managing new employee information and documents — ensuring a seamless onboarding experience.
 
-### Employee Information Collection
-- **Personal Details**
-  - Full Name
-  - Email Address
-  - Mobile Number
-  - Date of Birth
-  - Joining Location (Delhi/Haldwani)
-  - Experience Level (Fresher/Experienced)
+---
 
-### Emergency Contact Management
-- Family Contact Number
-- Relationship Selection:
-  - Father
-  - Mother
-  - Brother
-  - Sister
-  - Husband
-  - Wife
-  - Others
+## 📝 Overview
 
-### Document Management System
-- **Automated Document Organization**
-  - Unique employee ID generation (`emp_[random_hex]`)
-  - Individual folder creation per employee
-  - Naming pattern: `[employee_id]_[employee_name]`
+This system helps HR departments streamline the employee onboarding process.  
+It automates document collection, organizes submissions, and exports structured data — all through an intuitive web interface.
 
-- **Required Documents**
-  - Resume (.doc, .docx, .pdf)
-  - ID Proof (images, .pdf, .doc, .docx)
-  - Address Proof (images, .pdf, .doc, .docx)
-  - Educational Documents (.zip, .7z)
-  - Police Clearance Certificate (images, .pdf, .doc, .docx)
+---
 
-### Data Storage & Export
-- MySQL database integration
-- Automatic CSV generation for each submission
-- Structured file storage system
+## ✨ Features
 
-## 🛠️ Technical Stack
+### 👤 Employee Information Management
+- Collect essential details:
+  - Full Name  
+  - Email Address  
+  - Mobile Number  
+  - Date of Birth  
+  - Joining Location (Delhi / Haldwani)  
+  - Experience Level (Fresher / Experienced)
 
-- **Backend**
-  - PHP 8.0+
-  - MySQL/MariaDB
+### 🚨 Emergency Contact Management
+- Capture Family Contact Numbers  
+- Choose Relationship:
+  - Father | Mother | Brother | Sister | Husband | Wife | Others  
 
-- **Frontend**
-  - Bootstrap 5.3
-  - JavaScript/jQuery
+### 📁 Document Management System
+- **Automatic Employee Folder Creation**
+  - Unique Employee ID generation: `emp_[random_hex]`  
+  - Organized structure: `[employee_id]_[employee_name]`
+- **Supported Documents**
+  - Resume (`.doc`, `.docx`, `.pdf`)  
+  - ID Proof (`.pdf`, `.doc`, `.jpg`, `.png`)  
+  - Address Proof (`.pdf`, `.doc`, `.jpg`, `.png`)  
+  - Educational Certificates (`.zip`, `.7z`)  
+  - Police Clearance Certificate  
 
-- **Server Requirements**
-  - Apache/Nginx
-  - PHP >= 8.0
-  - MySQL Database
+### 💾 Data Storage & Export
+- Integrated with **MySQL** for data management  
+- Generates **CSV reports** automatically per submission  
 
-## 📦 Installation
+---
 
-1. **Clone Repository**
+## 🧠 Technical Stack
+
+| Category | Technology |
+|-----------|-------------|
+| **Backend** | PHP 8.0+, MySQL/MariaDB |
+| **Frontend** | Bootstrap 5.3, JavaScript/jQuery |
+| **Server** | Apache / Nginx |
+| **Database** | MySQL |
+
+---
+
+## ⚙️ Installation Guide
+
+### 1️⃣ Clone Repository
 ```bash
 git clone https://github.com/yourusername/HR_Management.git
 cd HR_Management
-```
+````
 
-2. **Database Setup**
+### 2️⃣ Database Setup
+
 ```sql
 CREATE DATABASE hr_management;
 USE hr_management;
@@ -95,69 +94,125 @@ CREATE TABLE employee_submissions (
 );
 ```
 
-3. **Configuration**
-- Update database credentials in init.php:
+### 3️⃣ Configuration
+
+Edit your `init.php` file:
+
 ```php
 $pdo = new PDO("mysql:host=localhost;dbname=hr_management", "username", "password");
 ```
 
-4. **Directory Permissions**
+### 4️⃣ Permissions
+
 ```bash
 chmod 777 uploads/
 ```
+
+---
 
 ## 📂 Project Structure
 
 ```
 HR_Management/
 ├── public/
-│   └── index.php           # Main onboarding form
-├── uploads/                # Document storage
+│   └── index.php          # Main onboarding form
+├── uploads/               # Document storage
 ├── init.php               # Database configuration
 └── README.md
 ```
 
-## 🔒 Security Features
+---
 
-- File type validation
-- Secure file upload handling
-- Form submission state management
-- Sanitized database inputs
-- Protected file storage
+## 🔒 Security Highlights
 
-## 🚀 Usage
+* File type validation
+* Secure upload handling
+* Form submission state tracking
+* Sanitized database inputs
+* Restricted file access
 
-1. Access the onboarding form at `http://your-domain/HR_Management/public/`
-2. Fill in all required fields
-3. Upload necessary documents
-4. Submit the form
-5. System will:
-   - Generate unique employee ID
-   - Create employee folder
-   - Store documents
-   - Save data to database
-   - Generate CSV record
+---
 
-## 💡 Future Enhancements
+## 🚀 How to Use
 
-- [ ] Email notifications
-- [ ] Admin dashboard
-- [ ] Document verification system
-- [ ] Status tracking interface
-- [ ] Multi-language support
+1. Access the app at `http://your-domain/HR_Management/public/`
+2. Fill out the onboarding form
+3. Upload required documents
+4. Submit
+5. The system will:
 
-## 📄 License
+   * Generate a unique Employee ID
+   * Create a folder for the employee
+   * Store all uploaded files
+   * Save data in the database
+   * Export data as CSV
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+---
+
+## 💡 Future Roadmap
+
+* [ ] Email notifications
+* [ ] Admin dashboard
+* [ ] Document verification workflow
+* [ ] Status tracking module
+* [ ] Multi-language support
+
+---
+
+## 📜 License
+
+Licensed under the **MIT License**. See the [LICENSE](./LICENSE) file for details.
+
+---
 
 ## 🤝 Contributing
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. Fork the repository
+2. Create your feature branch:
 
-## 📧 Support
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. Commit changes:
 
-For support, email your-email@domain.com or create an issue in the repository.
+   ```bash
+   git commit -m 'Add some AmazingFeature'
+   ```
+4. Push branch:
+
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+5. Create a Pull Request 🎉
+
+---
+
+## 📧 Contact
+
+📩 **Email:** [your-email@domain.com](mailto:your-email@domain.com)
+🐙 **GitHub Issues:** Submit bugs or feature requests via the Issues tab.
+
+---
+
+> 💡 *Click the banner at the top to view the full Canva design.*
+
+```
+
+---
+
+### 🪄 Instructions for You:
+1. Replace  
+```
+
+[https://github.com/user-attachments/assets/example-thumbnail-id](https://github.com/user-attachments/assets/example-thumbnail-id)
+
+```
+with the actual **image URL** of your Canva thumbnail.  
+(You can upload it in a GitHub issue or directly drag it into the README editor — GitHub will give you the markdown image link.)
+
+2. The Canva link is already properly embedded so it opens your design in Canva.
+
+---
+
+Would you like me to create a **custom Canva banner preview** (with text like “HR Management System”) for your README header? It’ll make your README look professional and branded.
+```
