@@ -1,9 +1,13 @@
 
 # 🌟 HR Management System - Employee Onboarding
 
-[![View Canva Design](https://github.com/user-attachments/assets/example-thumbnail-id)](https://www.canva.com/design/DAG4R9N7SN0/2hWscUUy6QewW4kaxQOsTQ/view?utm_content=DAG4R9N7SN0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h68df8d43b1)
-
 > 🧑‍💼 A PHP-based Employee Onboarding System that simplifies collecting, organizing, and managing new employee information and documents — ensuring a seamless onboarding experience.
+
+
+
+<img width="1280" height="720" alt="HRMS" src="https://github.com/user-attachments/assets/757fa421-249b-45b0-9f4d-5819bc07f562" />
+
+
 
 ---
 
@@ -189,30 +193,5 @@ Licensed under the **MIT License**. See the [LICENSE](./LICENSE) file for detail
 
 ## 📧 Contact
 
-📩 **Email:** [your-email@domain.com](mailto:your-email@domain.com)
+📩 **Email:** [connect@unityinfusion.com](mailto:connect@unityinfusion.com)
 🐙 **GitHub Issues:** Submit bugs or feature requests via the Issues tab.
-
----
-
-> 💡 *Click the banner at the top to view the full Canva design.*
-
-```
-
----
-
-### 🪄 Instructions for You:
-1. Replace  
-```
-
-[https://github.com/user-attachments/assets/example-thumbnail-id](https://github.com/user-attachments/assets/example-thumbnail-id)
-
-```
-with the actual **image URL** of your Canva thumbnail.  
-(You can upload it in a GitHub issue or directly drag it into the README editor — GitHub will give you the markdown image link.)
-
-2. The Canva link is already properly embedded so it opens your design in Canva.
-
----
-
-Would you like me to create a **custom Canva banner preview** (with text like “HR Management System”) for your README header? It’ll make your README look professional and branded.
-```
