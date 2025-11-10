@@ -1,9 +1,9 @@
 # HR Management System - Employee Onboarding
 
-https://www.canva.com/design/DAG4R9N7SN0/5jvVcI3njraflSM6KC67MA/edit?utm_content=DAG4R9N7SN0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
-
 ## 📝 Project Overview
 A PHP-based employee onboarding system that streamlines the process of collecting and managing new employee information and documents.
+![image description]([relative/path/in/repository/to/image.svg](https://www.canva.com/design/DAG4R9N7SN0/5jvVcI3njraflSM6KC67MA/edit?utm_content=DAG4R9N7SN0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton))
+
 
 ## 🌟 Features
 
