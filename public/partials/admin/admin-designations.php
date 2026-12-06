@@ -58,11 +58,11 @@ $designation = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td>
 
                         <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#userModal"
-                            data-uid="<?= $user['id'] ?>" data-role="<?= $user['title'] ?>">
+                            data-uid="<?= htmlspecialchars((string) $user['id']) ?>" data-role="<?= htmlspecialchars((string) $user['title']) ?>">
                             Edit
                         </button>
 
-                        <button class="btn btn-sm btn-outline-danger delete-user-btn" data-id="<?= $user['id'] ?>">
+                        <button class="btn btn-sm btn-outline-danger delete-user-btn" data-id="<?= htmlspecialchars((string) $user['id']) ?>">
                             Delete
                         </button>
 

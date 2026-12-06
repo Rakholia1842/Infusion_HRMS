@@ -1,6 +1,8 @@
 <?php
 require_once "../init.php";
 
+hrms_require_department(['HR', 'Admin']);
+
 $hr_name = $_SESSION['user_uid'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employeeId'], $_POST['filename'], $_POST['employeeName'], $_POST['designation'], $_POST['department'], $_POST['salary'], $_POST['employmentType'], $_POST['tenure'], $_POST['startDate'])) {
@@ -13,6 +15,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employeeId'], $_POST[
     $employmentType = $_POST['employmentType'];
     $tenure = $_POST['tenure'];
     $startDate = $_POST['startDate'];
+
+    // The offer file name comes from a hidden form field. Only accept a PDF that
+    // really exists in offers/ and belongs to this candidate; otherwise a forged
+    // path (e.g. ../config/config.local.php) would later be emailed as the "offer".
+    $offerName = basename((string) $filename);
+    $offerReal = realpath(__DIR__ . '/../offers/' . $offerName);
+    $offersRoot = realpath(__DIR__ . '/../offers');
+    if (
+        !preg_match('/^[A-Za-z0-9_-]+\.pdf$/', $offerName)
+        || strpos($offerName, $employeeId . '_') !== 0
+        || $offerReal === false || $offersRoot === false
+        || strpos($offerReal, $offersRoot . DIRECTORY_SEPARATOR) !== 0
+    ) {
+        header("Location: ../public/dashboard?tab=all&fail=2");
+        exit;
+    }
+    $filename = '../offers/' . $offerName;
 
 
 

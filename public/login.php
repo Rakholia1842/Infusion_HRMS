@@ -19,7 +19,7 @@ require_once "../includes/AuthController.php";
 
 <?php if (isset($_GET['fail'])): ?>
     <div class="alert alert-danger" id="failAlert">
-        Invalid Email or Password!
+        <?= ($_GET['fail'] ?? '') === 'locked' ? 'Too many failed sign-ins. Please wait 15 minutes and try again.' : 'Invalid Email or Password!' ?>
     </div>
     <script>
         setTimeout(() => {

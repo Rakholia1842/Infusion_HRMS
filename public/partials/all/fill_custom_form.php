@@ -68,15 +68,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         $value = '';
 
         if ($field['field_type'] === 'file') {
-            if (isset($_FILES["field_$fieldId"]) && $_FILES["field_$fieldId"]['error'] === 0) {
-                $uploadDir = '../uploads/forms/' . $formId . '/' . $uid . '/';
-                if (!is_dir($uploadDir))
-                    mkdir($uploadDir, 0777, true);
-                $filename = time() . '_' . basename($_FILES["field_$fieldId"]['name']);
-                move_uploaded_file($_FILES["field_$fieldId"]['tmp_name'], $uploadDir . $filename);
-                $location = $uploadDir . $filename;
-                $value = $location;
-            }
+            // Only PDF/JPG/PNG/DOC/DOCX up to 5 MB, saved under a safe name.
+            $uploadDir = '../uploads/forms/' . (int) $formId . '/' . hrms_safe_segment((string) $uid) . '/';
+            $value = hrms_save_upload($_FILES["field_$fieldId"] ?? null, $uploadDir);
         } elseif ($field['field_type'] === 'checkbox') {
             // If checkbox input is not set, it means no box was checked.
             if (isset($_POST["field_$fieldId"]) && is_array($_POST["field_$fieldId"])) {
@@ -93,6 +87,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     }
 
     echo "<div class='alert alert-success mt-3'>Form submitted successfully.</div>";
+    if ($uploadErrors = hrms_upload_errors()) {
+        echo "<div class='alert alert-warning mt-2'>Some files were not saved: "
+            . htmlspecialchars(implode(' ', $uploadErrors)) . "</div>";
+    }
 }
 
 

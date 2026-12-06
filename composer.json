@@ -1,7 +1,10 @@
 {
+    "name": "infusionbi/infusion-hrms",
+    "description": "Infusion BI HR system: onboarding, offer letters, employee records and HR forms.",
+    "type": "project",
+    "license": "proprietary",
     "require": {
         "dompdf/dompdf": "^3.1",
-        "phpmailer/phpmailer": "^6.10",
-        "mpdf/mpdf": "^8.2"
+        "phpmailer/phpmailer": "^7.4"
     }
 }

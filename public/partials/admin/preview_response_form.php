@@ -26,7 +26,7 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <head>
   <meta charset="UTF-8">
-  <title>Preview: <?= $title ?></title>
+  <title>Preview: <?= htmlspecialchars((string) $title) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     .readonly-preview input,
@@ -46,13 +46,13 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <div class="container mt-4 mb-5">
     <div class="bg-white p-4 rounded shadow-sm">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>🧾 Preview Form: <?= $title ?></h4>
+        <h4>🧾 Preview Form: <?= htmlspecialchars((string) $title) ?></h4>
         <div>
           <a href="dashboard?tab=manage-form" class="btn btn-secondary btn-sm">← Back to Manage Forms</a>
           
         </div>
       </div>
-      <p class="text-muted">Description: <?= $description ?></p>
+      <p class="text-muted">Description: <?= htmlspecialchars((string) $description) ?></p>
 
       <form class="readonly-preview">
         <?php foreach ($fields as $field): ?>
@@ -76,17 +76,17 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
           ?>
 
           <div class="mb-3">
-            <label class="form-label"><?= $label ?>   <?= $required ? '<span class="text-danger">*</span>' : '' ?></label>
+            <label class="form-label"><?= htmlspecialchars((string) $label) ?>   <?= $required ? '<span class="text-danger">*</span>' : '' ?></label>
 
             <?php if ($type === 'text'): ?>
-              <input type="text" class="form-control" name="<?= $field_key ?>" <?= $required ?> pattern="<?= $validation ?>">
+              <input type="text" class="form-control" name="<?= htmlspecialchars((string) $field_key) ?>" <?= $required ?> pattern="<?= $validation ?>">
 
             <?php elseif ($type === 'textarea'): ?>
-              <textarea class="form-control" name="<?= $field_key ?>" rows="3" <?= $required ?>
+              <textarea class="form-control" name="<?= htmlspecialchars((string) $field_key) ?>" rows="3" <?= $required ?>
                 pattern="<?= $validation ?>"></textarea>
 
             <?php elseif ($type === 'select'): ?>
-              <select name="<?= $field_key ?>" class="form-select">
+              <select name="<?= htmlspecialchars((string) $field_key) ?>" class="form-select">
                 <option disabled selected>Select an option</option>
                 <?php foreach ($options as $option): ?>
                   <?php $cleanOption = trim($option, " \t\n\r\0\x0B\""); ?>
@@ -101,7 +101,7 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                   <?php $cleanOption = trim($option, " \t\n\r\0\x0B\""); ?>
                   <div class="form-check">
-                    <input class="form-check-input" type="radio" name="<?= $field_key ?>"
+                    <input class="form-check-input" type="radio" name="<?= htmlspecialchars((string) $field_key) ?>"
                       value="<?= htmlspecialchars($cleanOption) ?>" <?= $required ?>>
                     <label class="form-check-label"><?= htmlspecialchars($cleanOption) ?></label>
 
@@ -113,16 +113,16 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
               <?php foreach ($options as $option): ?>
               <div class="form-check">
                 <?php $cleanOption = trim($option, " \t\n\r\0\x0B\""); ?>
-                <input class="form-check-input" type="checkbox" name="<?= $field_key ?>[]" value="<?= htmlspecialchars($cleanOption) ?>">
+                <input class="form-check-input" type="checkbox" name="<?= htmlspecialchars((string) $field_key) ?>[]" value="<?= htmlspecialchars($cleanOption) ?>">
                 <label class="form-check-label"><?= htmlspecialchars($cleanOption) ?></label>
               </div>
               <?php endforeach; ?>
 
             <?php elseif ($type === 'date'): ?>
-              <input type="date" class="form-control" name="<?= $field_key ?>" <?= $required ?>>
+              <input type="date" class="form-control" name="<?= htmlspecialchars((string) $field_key) ?>" <?= $required ?>>
 
             <?php elseif ($type === 'file'): ?>
-              <input type="file" class="form-control" name="<?= $field_key ?>" <?= $required ?>>
+              <input type="file" class="form-control" name="<?= htmlspecialchars((string) $field_key) ?>" <?= $required ?>>
 
             <?php endif; ?>
 

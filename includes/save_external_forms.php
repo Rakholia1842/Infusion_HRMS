@@ -1,10 +1,8 @@
 <?php
 require_once "../init.php";
 
-if (!isset($_SESSION['user_logged_in'])) {
-    header("Location: ../index");
-    exit;
-}
+// Only Admin builds embedded forms (the menu shows "Embed Form" to Admin only).
+hrms_require_department(['Admin']);
 
 $title = trim($_POST['title'] ?? '');
 $embed_url = trim($_POST['embed_url'] ?? '');

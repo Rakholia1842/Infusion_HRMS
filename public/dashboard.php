@@ -1,10 +1,11 @@
 <?php
 require_once "../init.php";
-require_once "../includes/functions.php";
 if (!isset($_SESSION['user_logged_in'])) {
     header("Location: login");
     exit;
 }
+// Form handlers run only for signed-in users; each also checks the department.
+require_once "../includes/functions.php";
 $role = $_SESSION['department'] ?? '';
 $allowedTabs = [
     'Admin' => ['users', 'departments', 'designations', 'templates', 'manage_offer', 'create-form', 'build-form', 'manage-form', 'preview_response_form', 'customform', 'viewform', 'profile', 'external-form', 'view_external-form'],
@@ -19,9 +20,11 @@ $defaultTabs = [
 ];
 // Determine current tab from URL or set default based on role
 $currentTab = $_GET['tab'] ?? ($defaultTabs[$role] ?? '');
-if (!in_array($currentTab, $allowedTabs[$role] ?? [])) {
-    header("Location: dashboard.php?tab=unauthorized");
-    exit;
+// A tab the role may not open shows a message. (It used to redirect to
+// ?tab=unauthorized, which is not an allowed tab either: an endless redirect loop.)
+if (!in_array($currentTab, $allowedTabs[$role] ?? [], true)) {
+    http_response_code(403);
+    $currentTab = 'unauthorized';
 }
 // Pagination & Data Fetching Logic (Same as you already have)
 // Sanitize and validate limit and page from GET
@@ -168,6 +171,9 @@ if ($currentTab === 'approved') {
                         break;
                     case 'view_external-form':
                         include 'partials/all/view_external_form.php';
+                        break;
+                    case 'unauthorized':
+                        echo '<div class="alert alert-warning">You do not have access to this page.</div>';
                         break;
                     default:
                         include 'partials/hr/dashboard_table.php';

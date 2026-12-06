@@ -1,10 +1,8 @@
 <?php
 require_once "../../../init.php";
 
-if (!isset($_SESSION['user_logged_in'])) {
-    header("Location: ../../login");
-    exit;
-}
+// Only Admin edits offer templates (this page is opened directly, not through the dashboard).
+hrms_require_department(['Admin']);
 
 $templateId = $_GET['id'] ?? null;
 $template = [
@@ -155,8 +153,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div>
                     <?php foreach ($fields as $field): ?>
                         <button type="button" class="btn btn-sm btn-outline-primary me-2 mb-2"
-                            onclick="insertPlaceholder('[<?= strtoupper($field['field_key']) ?>]')">
-                            [<?= strtoupper($field['field_key']) ?>]
+                            onclick="insertPlaceholder('[<?= htmlspecialchars(strtoupper((string) $field['field_key'])) ?>]')">
+                            [<?= htmlspecialchars(strtoupper((string) $field['field_key'])) ?>]
                         </button>
                     <?php endforeach; ?>
                     <!-- Default placeholder -->

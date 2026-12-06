@@ -1,6 +1,8 @@
 <?php
 require_once "../init.php";
 
+hrms_require_department(['HR', 'Admin']);
+
 $hr_name = $_SESSION['user_uid'];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -36,7 +38,14 @@ if ($newStatus === 'active') {
             exit;
         }
 
-        $defaultPassword = password_hash("infusion123", PASSWORD_DEFAULT);
+        // A random temporary password per person, shown once to HR (no shared default).
+        $tempPassword = hrms_random_password();
+        $defaultPassword = password_hash($tempPassword, PASSWORD_DEFAULT);
+        $_SESSION['alert'] = [
+            'type' => 'info',
+            'message' => 'Account created for ' . $userData['email'] . '. Temporary password: ' . $tempPassword
+                . ' (shown once; share it privately and ask them to change it from Profile).',
+        ];
 
         try {
             $insertStmt = $pdo->prepare("

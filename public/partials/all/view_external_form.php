@@ -53,7 +53,8 @@
                             <p class="text-muted"><?= nl2br(htmlspecialchars($form['description'])) ?></p>
                         <?php endif; ?>
                         <div class="ratio ratio-16x9 mb-3">
-                            <?= $form['embed_url'] ?>
+                            <?php $iframe = hrms_embed_iframe((string) $form['embed_url']); ?>
+                            <?= $iframe !== '' ? $iframe : '<p class="text-danger">This form link is not a valid https:// address.</p>' ?>
                         </div>
                     </div>
                 </div>

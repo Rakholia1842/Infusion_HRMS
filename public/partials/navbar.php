@@ -21,11 +21,12 @@ $responderStmt = $pdo->prepare("
     FROM custom_forms
     WHERE is_active = 1
       AND (
-          JSON_CONTAINS(response_designations, '\"$designation\"') 
-          OR JSON_CONTAINS(response_departments, '\"$department\"')
+          JSON_CONTAINS(response_designations, JSON_QUOTE(?))
+          OR JSON_CONTAINS(response_departments, JSON_QUOTE(?))
       )
 ");
-$responderStmt->execute();
+// Bound values, not pasted into the SQL (a designation name with a quote broke or altered the query).
+$responderStmt->execute([(string) $designation, (string) $department]);
 $allResponderForms = $responderStmt->fetchAll(PDO::FETCH_ASSOC);
 
 // ✅ Step 3: Filter based on can_submit_multiple and previous submission
@@ -43,11 +44,11 @@ $viewerStmt = $pdo->prepare("
     FROM custom_forms
     WHERE is_active = 1
       AND (
-          JSON_CONTAINS(view_designations, '\"$designation\"') 
-          OR JSON_CONTAINS(view_departments, '\"$department\"')
+          JSON_CONTAINS(view_designations, JSON_QUOTE(?))
+          OR JSON_CONTAINS(view_departments, JSON_QUOTE(?))
       )
 ");
-$viewerStmt->execute();
+$viewerStmt->execute([(string) $designation, (string) $department]);
 $viewerForms = $viewerStmt->fetchAll(PDO::FETCH_ASSOC);
 
 // 🔍 OPTIONAL DEBUG (Remove in prod)

@@ -1,6 +1,8 @@
 <?php
 require_once "../init.php";
 
+hrms_require_department(['HR', 'Admin']);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employee_id'])) {
     $employeeId = $_POST['employee_id'];
 

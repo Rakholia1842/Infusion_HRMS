@@ -61,7 +61,7 @@ p {
                                     <h5 class="card-title text-secondary border-bottom pb-2 mb-3"><i class="fas fa-id-card me-2"></i>Personal Details</h5>
                                     <p><strong>Email:</strong> <?= htmlspecialchars($profile['email']) ?></p>
                                     <p><strong>Mobile:</strong> <?= !empty($profile['mobile']) ? htmlspecialchars($profile['mobile']) : 'Not Available' ?></p>
-                                    <p><strong>Status:</strong> <?= ucfirst($profile['status']) ?></p>
+                                    <p><strong>Status:</strong> <?= htmlspecialchars(ucfirst((string) $profile['status'])) ?></p>
                                 </div>
                             </div>
                         </div>
@@ -70,21 +70,22 @@ p {
                             <div class="card bg-white shadow-sm border-0 rounded-3 h-100">
                                 <div class="card-body">
                                     <h5 class="card-title text-secondary border-bottom pb-2 mb-3"><i class="fas fa-building me-2"></i>Job Details</h5>
-                                    <p><strong>Department:</strong> <?= $profile['department'] ?></p>
-                                    <p><strong>Designation:</strong> <?= $profile['designation'] ?></p>
-                                    <p><strong>Joining Location:</strong> <?= $profile['joining_location'] ?></p>
-                                    <p><strong>Joining Date:</strong> <?= date('d-m-Y', strtotime($profile['joining_date'])) ?></p>
-                                    <p><strong>Employment Type:</strong> <?= $profile['employment_type'] ?></p>
-                                    <?php if($profile['employment_type'] == 'contractual'){ 
-                                    echo "<p><strong>Contract Tenure:</strong>" . $profile['contract_tenure'] ?: '-'  . "</p>";
-                                       } ?>
+                                    <?php $h = fn($v) => htmlspecialchars((string) ($v ?? '')); ?>
+                                    <p><strong>Department:</strong> <?= $h($profile['department']) ?></p>
+                                    <p><strong>Designation:</strong> <?= $h($profile['designation']) ?></p>
+                                    <p><strong>Joining Location:</strong> <?= $h($profile['joining_location']) ?: '-' ?></p>
+                                    <p><strong>Joining Date:</strong> <?= !empty($profile['joining_date']) ? date('d-m-Y', strtotime($profile['joining_date'])) : '-' ?></p>
+                                    <p><strong>Employment Type:</strong> <?= $h($profile['employment_type']) ?: '-' ?></p>
+                                    <?php if (strtolower((string) $profile['employment_type']) === 'contractual') { ?>
+                                        <p><strong>Contract Tenure:</strong> <?= $h($profile['contract_tenure']) ?: '-' ?></p>
+                                    <?php } ?>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="text-end mt-4">
-                        <a href="<?= $profile['offer_letter_path'] ?>" class="btn btn-outline-primary shadow-sm" target="_blank">
+                        <a href="../includes/download_offer.php?file=<?= urlencode(basename((string) $profile['offer_letter_path'])) ?>" class="btn btn-outline-primary shadow-sm" target="_blank">
                             <i class="fas fa-download me-2"></i>Download Offer Letter
                         </a>
                     </div>

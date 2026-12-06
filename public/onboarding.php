@@ -40,22 +40,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Create unique folder
     $uploadDir = '../uploads/onboarding_form' ;
-    $folderName = $currentDate . $uid . '_' . preg_replace('/\s+/', '_', $name);
+    // Folder name from the typed name is cleaned so it cannot contain "../" or odd characters.
+    $folderName = $currentDate . $uid . '_' . hrms_safe_segment((string) $name);
     $folderPath = $uploadDir . $folderName;
-    mkdir($folderPath, 0777, true);
+    if (!is_dir($folderPath)) {
+        mkdir($folderPath, 0755, true);
+    }
 
-    // Handle file uploads
+    // Handle file uploads: only PDF/JPG/PNG/DOC/DOCX up to 5 MB, saved under a safe name.
      function saveFile($field, $folderPath) {
-        if (!empty($_FILES[$field]['name'])) {
-            $filePath = $folderPath . '/' . basename($_FILES[$field]['name']);
-            move_uploaded_file($_FILES[$field]['tmp_name'], $filePath);
-            return $filePath;
-        }
-        return '';
+        return hrms_save_upload($_FILES[$field] ?? null, $folderPath);
     }
 
     $resume = saveFile('resume', $folderPath);
-    $experience_doc = saveFile('resume', $folderPath);
+    $experience_doc = saveFile('experience_doc', $folderPath);
     $id_proof = saveFile('id_proof', $folderPath);
     $address_proof = saveFile('address_proof', $folderPath);
     $education_docs = saveFile('education_docs', $folderPath);
@@ -84,7 +82,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     fclose($fp);
 
     $successMsg = "Form submitted successfully!";
-    
+    if ($uploadErrors = hrms_upload_errors()) {
+        $successMsg .= ' Some files were not saved: ' . htmlspecialchars(implode(' ', $uploadErrors))
+            . ' Please send them to HR.';
+    }
+
     
   $isused++;
     // Update the token
