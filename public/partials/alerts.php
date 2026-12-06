@@ -1,4 +1,12 @@
 <!-- Alerts -->
+<?php if (!empty($_SESSION['alert'])): ?>
+    <?php
+        $flash = $_SESSION['alert'];
+        unset($_SESSION['alert']);
+        $flashType = in_array($flash['type'] ?? '', ['success', 'info', 'warning', 'danger'], true) ? $flash['type'] : 'info';
+    ?>
+    <div class="alert alert-<?= $flashType ?>" role="alert"><?= htmlspecialchars($flash['message'] ?? '') ?></div>
+<?php endif; ?>
 <?php if (isset($_GET['success']) || isset($_GET['fail']) || isset($_GET['status_updated'])): ?>
     <?php
         $alertType = 'warning';
@@ -43,10 +51,10 @@
             $alertMessage = '✅ Employee status updated successfully!';
         }
     ?>
-    <div class="alert alert-<?= $alertType ?>" role="alert">
+    <div id="autoAlert" class="alert alert-<?= $alertType ?>" role="alert">
         <?= $alertMessage ?>
     </div>
     <script>
-        setTimeout(() => document.querySelector('.alert')?.remove(), 10000);
+        setTimeout(() => document.getElementById("autoAlert")?.remove(), 10000);
     </script>
 <?php endif; ?>

@@ -1,12 +1,9 @@
 <?php
 require_once "../init.php";
 
-// Ensure only admin can access this file
-if (!isset($_SESSION['user_logged_in']) || $_SESSION['designation'] == 'Admin') {
-    
-    header("Location: ../public/login.php");
-    exit;
-}
+// Only the Admin department may create, edit or delete users.
+// (The old check was inverted: it blocked designation "Admin" and let anyone else in.)
+hrms_require_department(['Admin']);
 
 $hr_name = $_SESSION['user_uid'];
 
@@ -43,7 +40,15 @@ if (isset($_POST['save_user'])) {
         }
     } else {
         // Creating new user
-        $passwordToHash = !empty($password) ? $password : 'infusion123'; // Provided or default
+        // Provided, or a random temporary one shown once to the admin (no shared default).
+        $passwordToHash = !empty($password) ? $password : hrms_random_password();
+        if (empty($password)) {
+            $_SESSION['alert'] = [
+                'type' => 'info',
+                'message' => 'Temporary password for ' . $email . ': ' . $passwordToHash
+                    . ' (shown once; ask them to change it from Profile).',
+            ];
+        }
         $passwordHash = password_hash($passwordToHash, PASSWORD_DEFAULT);
     }
 
@@ -73,6 +78,7 @@ if (isset($_POST['save_user'])) {
 
 // DELETE User
 if (isset($_GET['delete'])) {
+    hrms_require_same_origin(true); // delete links must be clicked inside the app (CSRF)
     $uid = $_GET['delete'];
     $stmt = $pdo->prepare("DELETE FROM users WHERE uid = ?");
     $stmt->execute([$uid]);

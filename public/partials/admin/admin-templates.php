@@ -42,8 +42,8 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <td><?= $i + 1 ?></td>
                 <td><?= htmlspecialchars($field['label']) ?></td>
                 <td><?= htmlspecialchars($field['field_key']) ?></td>
-                <td><?= ucfirst($field['options'] ?? '') ?></td>    
-                <td><?= ucfirst($field['input_type']) ?></td>
+                <td><?= htmlspecialchars(ucfirst((string) $field['options'] ?? '')) ?></td>    
+                <td><?= htmlspecialchars(ucfirst((string) $field['input_type'])) ?></td>
                 
                 <td>
                     <span class="badge bg-<?= $field['is_active'] ? 'success' : 'secondary' ?>">
@@ -52,17 +52,17 @@ $fields = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </td>
                 <td>
                     <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#fieldModal"
-                        data-id="<?= $field['id'] ?>" 
+                        data-id="<?= htmlspecialchars((string) $field['id']) ?>" 
                         data-field_key="<?= htmlspecialchars($field['field_key']) ?>"
                         data-label="<?= htmlspecialchars($field['label']) ?>" 
                         
-                        data-input_type="<?= $field['input_type'] ?>"
-                        data-options="<?= $field['options'] ?>"
-                        data-is_active="<?= $field['is_active'] ?>">
+                        data-input_type="<?= htmlspecialchars((string) $field['input_type']) ?>"
+                        data-options="<?= htmlspecialchars((string) $field['options']) ?>"
+                        data-is_active="<?= htmlspecialchars((string) $field['is_active']) ?>">
                         Edit
                     </button>
                     <?php if (!in_array($field['field_key'], $permanent_fields)): ?>
-                        <a href="?tab=templates&delete_field=<?= $field['id'] ?>" class="btn btn-sm btn-outline-danger"
+                        <a href="?tab=templates&delete_field=<?= htmlspecialchars((string) $field['id']) ?>" class="btn btn-sm btn-outline-danger"
                             onclick="return confirm('Are you sure?')">Delete</a>
                     <?php endif; ?>
                 </td>

@@ -1,0 +1,9 @@
+# Local settings and secrets
+config/config.local.php
+.env
+
+# Candidate and employee files: personal data, never in git
+/offers/*
+!/offers/.htaccess
+/uploads/*
+!/uploads/.htaccess

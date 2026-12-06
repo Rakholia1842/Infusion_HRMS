@@ -45,6 +45,7 @@ if (isset($_POST['save_user'])) {
 
 // DELETE User
 if (isset($_GET['delete'])) {
+    hrms_require_same_origin(true); // delete links must be clicked inside the app (CSRF)
     $uid = $_GET['delete'];
     $stmt = $pdo->prepare("DELETE FROM departments WHERE id = ?");
     $stmt->execute([$uid]);

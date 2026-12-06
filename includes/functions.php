@@ -1,6 +1,7 @@
 <?php
 // onboarding-form.php
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_token'])) {
+    hrms_require_department(['HR']);
     $form_name = $_POST['form_name'];
     $form_time = $_POST['form_time'];
     $email = $_POST['candidate_email'] ?? '';
@@ -51,6 +52,7 @@ foreach ($permanent_fields as $field_key) {
 
     // Handle insert/update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_field'])) {
+    hrms_require_department(['Admin']);
     $field_key = $_POST['field_key'];
     $label = $_POST['label'];
     $input_type = $_POST['input_type'];
@@ -83,6 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_field'])) {
 // admin-templates.php
     // Delete
 if (isset($_GET['delete_field'])) {
+    hrms_require_same_origin(true); // delete links must be clicked inside the app (CSRF)
+    hrms_require_department(['Admin']);
     $id = (int) $_GET['delete_field'];
     $stmt = $pdo->prepare("SELECT field_key FROM offer_letter_fields WHERE id = ?");
     $stmt->execute([$id]);

@@ -1,6 +1,8 @@
 <?php
 require_once "../init.php";
 
+hrms_require_department(['Admin']);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $form_id = intval($_POST['form_id']);
     $fields = $_POST['fields'] ?? [];

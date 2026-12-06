@@ -93,29 +93,29 @@ $users = $pdo->query("SELECT uid, name, email FROM users WHERE status = 'active'
                             <small class="text-muted"><?= htmlspecialchars($form['form_slug']) ?></small>
                         </td>
 
-                        <td><?= ucfirst($form['form_type']) ?></td>
+                        <td><?= htmlspecialchars(ucfirst((string) $form['form_type'])) ?></td>
                         <td>
                             <?php if ($form['is_public'] == 1): ?>
                                 <small><strong>Publicly Available:</strong> Yes</small><br>
                             <?php endif; ?>
 
                             <small><strong>Designations:</strong>
-                                <?= $designations ? implode(', ', $designations) : '—' ?></small><br>
+                                <?= $designations ? htmlspecialchars(implode(', ', $designations)) : '—' ?></small><br>
                             <small><strong>Departments:</strong>
-                                <?= $departments ? implode(', ', $departments) : '—' ?></small>
+                                <?= $departments ? htmlspecialchars(implode(', ', $departments)) : '—' ?></small>
                         </td>
                         <td>
                             <small><strong>Designations:</strong>
-                                <?= $viewer_designations ? implode(', ', $viewer_designations) : '—' ?></small><br>
+                                <?= $viewer_designations ? htmlspecialchars(implode(', ', $viewer_designations)) : '—' ?></small><br>
                             <small><strong>Departments:</strong>
-                                <?= $viewer_departments ? implode(', ', $viewer_departments) : '—' ?></small>
+                                <?= $viewer_departments ? htmlspecialchars(implode(', ', $viewer_departments)) : '—' ?></small>
                         </td>
                         <td><?= $form['is_active'] ? '✅ Active' : '❌ Inactive' ?></td>
                         <td>
                             <a href="dashboard?tab=preview_response_form&form_id=<?= $form_id ?>"
                                 class="btn btn-sm btn-outline-primary mb-1">👁️ Preview</a>
                             <form method="POST" action="../../includes/delete_Form_template.php" style="display:inline;">
-                                <input type="hidden" name="form_id" value="<?= $form['id'] ?>">
+                                <input type="hidden" name="form_id" value="<?= htmlspecialchars((string) $form['id']) ?>">
                                 <input type="hidden" name="delete" value="delete">
                                 <button type="submit" class="btn btn-outline-danger btn-sm"
                                     onclick="return confirm('Are you sure?')"> 🗑️ Delete</button>
@@ -158,20 +158,20 @@ $users = $pdo->query("SELECT uid, name, email FROM users WHERE status = 'active'
 
                         <td>
                             <small><strong>User:</strong>
-                                <?= $user_id ? implode(', ', $user_id) : '—' ?></small><br>
+                                <?= $user_id ? htmlspecialchars(implode(', ', $user_id)) : '—' ?></small><br>
                             <small><strong>Designations:</strong>
-                                <?= $designations ? implode(', ', $designations) : '—' ?></small><br>
+                                <?= $designations ? htmlspecialchars(implode(', ', $designations)) : '—' ?></small><br>
                             <small><strong>Departments:</strong>
-                                <?= $departments ? implode(', ', $departments) : '—' ?></small>
+                                <?= $departments ? htmlspecialchars(implode(', ', $departments)) : '—' ?></small>
                         </td>
 
                         <td>
                             <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
-                                data-bs-target="#userModal" data-formid="<?= $form['id'] ?>">
+                                data-bs-target="#userModal" data-formid="<?= htmlspecialchars((string) $form['id']) ?>">
                                 ✏️ Edit Viewers
                             </button>
                             <form method="POST" action="../../includes/delete_extForm_template.php" style="display:inline;">
-                                <input type="hidden" name="form_id" value="<?= $form['id'] ?>">
+                                <input type="hidden" name="form_id" value="<?= htmlspecialchars((string) $form['id']) ?>">
                                 <input type="hidden" name="delete" value="delete">
                                 <button type="submit" class="btn btn-outline-danger btn-sm"
                                     onclick="return confirm('Are you sure?')"> 🗑️ Delete</button>
@@ -204,8 +204,8 @@ $users = $pdo->query("SELECT uid, name, email FROM users WHERE status = 'active'
                             <label for="users" class="form-label">Users</label>
                             <select name="user_ids[]" id="users" class="select2" multiple>
                                 <?php foreach ($users as $user): ?>
-                                    <option value="<?= $user['uid'] ?>">
-                                        <?= htmlspecialchars($user['name']) ?> (<?= $user['email'] ?>)
+                                    <option value="<?= htmlspecialchars((string) $user['uid']) ?>">
+                                        <?= htmlspecialchars($user['name']) ?> (<?= htmlspecialchars((string) $user['email']) ?>)
                                     </option>
                                 <?php endforeach; ?>
                             </select>

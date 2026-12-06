@@ -64,7 +64,10 @@ foreach ($responses as $row) {
                             <?php
                             $val = $entry['responses'][$f['id']] ?? '';
                             if ($f['field_type'] === 'file' && $val) {
-                                $val = "<a href='../{$formId}/{$val}' target='_blank'>Download</a>";
+                                $val = "<a href='" . htmlspecialchars(hrms_upload_url($val)) . "' target='_blank'>Download</a>";
+                            } else {
+                                // Answers are typed by users: escape them so no one can inject script.
+                                $val = htmlspecialchars((string) $val);
                             }
                             ?>
                             <td><?= $val ?: '-' ?></td>

@@ -64,24 +64,24 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?= $index + 1 ?></td>
                     <td><?= htmlspecialchars($user['name']) ?></td>
                     <td><?= htmlspecialchars($user['email']) ?></td>
-                    <td><span class="badge bg-secondary"><?= ucfirst($user['role']) ?></span></td>
-                    <td><span class="badge bg-primary"><?= ucfirst($user['department']) ?></span></td>
+                    <td><span class="badge bg-secondary"><?= htmlspecialchars(ucfirst((string) $user['role'])) ?></span></td>
+                    <td><span class="badge bg-primary"><?= htmlspecialchars(ucfirst((string) $user['department'])) ?></span></td>
                     <td>
                         <span class="badge bg-<?= $user['status'] === 'active' ? 'success' : 'danger' ?>">
-                            <?= ucfirst($user['status']) ?>
+                            <?= htmlspecialchars(ucfirst((string) $user['status'])) ?>
                         </span>
                     </td>
                     <td><?= date('d M Y', strtotime($user['created_at'])) ?></td>
                     <td>
 
                         <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#userModal"
-                            data-uid="<?= $user['uid'] ?>" data-name="<?= htmlspecialchars($user['name']) ?>"
-                            data-email="<?= htmlspecialchars($user['email']) ?>" data-role="<?= $user['role'] ?>"
-                            data-department="<?= $user['department'] ?>" data-status="<?= $user['status'] ?>">
+                            data-uid="<?= htmlspecialchars((string) $user['uid']) ?>" data-name="<?= htmlspecialchars($user['name']) ?>"
+                            data-email="<?= htmlspecialchars($user['email']) ?>" data-role="<?= htmlspecialchars((string) $user['role']) ?>"
+                            data-department="<?= htmlspecialchars((string) $user['department']) ?>" data-status="<?= htmlspecialchars((string) $user['status']) ?>">
                             Edit
                         </button>
 
-                        <button class="btn btn-sm btn-outline-danger delete-user-btn" data-uid="<?= $user['uid'] ?>" onclick="return confirm('Are you sure?')">
+                        <button class="btn btn-sm btn-outline-danger delete-user-btn" data-uid="<?= htmlspecialchars((string) $user['uid']) ?>" onclick="return confirm('Are you sure?')">
                             Delete
                         </button>
 

@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
   $salary = $_POST['salary'];
   $employmentType = $_POST['employment_type'];
   $startDate = $_POST['start_date'];
-  $tenure = $employmentType === 'Contractual' ? "This is a contractual role, and the tenure for this position is <strong> " . $_POST['tenure'] . " months.</strong>, commencing from your date of joining. This employment will automatically expire at the end of the contract period unless extended in writing by mutual agreement." : "";
+  $tenure = $employmentType === 'Contractual' ? "This is a contractual role, and the tenure for this position is <strong> " . htmlspecialchars((string) ($_POST['tenure'] ?? '')) . " months.</strong>, commencing from your date of joining. This employment will automatically expire at the end of the contract period unless extended in writing by mutual agreement." : "";
 
   
   // Fetch active template from DB
@@ -46,7 +46,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
 
   $template = str_replace(
     ['[EMPLOYEE_NAME]', '[DESIGNATION]', '[DEPARTMENT]', '[SALARY]', '[EMPLOYMENT_TYPE]', '[START_DATE]', '[TENURE]', '[Location]'],
-    [$employeeName, $designation, $department, $salary, $employmentType, $startDate, $tenure, $location],
+    // Values are escaped: the name and location are typed by the candidate, and the
+    // PDF renderer loads remote resources, so raw HTML here could make the server fetch URLs.
+    array_merge(
+      array_map(fn($v) => htmlspecialchars((string) $v), [$employeeName, $designation, $department, $salary, $employmentType, $startDate]),
+      [$tenure, htmlspecialchars((string) $location)]
+    ),
     $template
   );
 
@@ -56,7 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
   $dompdf->setPaper('A4', 'portrait');
   $dompdf->render();
 
-  $filename = "../offers/" . $employeeId . "_" . preg_replace('/\s+/', '_', $employeeName) . "_offer_letter.pdf";
+  // The name is typed by the candidate: keep only safe characters so it cannot add "../".
+  $filename = "../offers/" . $employeeId . "_" . hrms_safe_segment((string) $employeeName) . "_offer_letter.pdf";
   file_put_contents($filename, $dompdf->output());
 
   $showDownload = true;
@@ -119,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
         <?php if (in_array($field['field_key'], ['designation', 'department'])): ?>
           <div class="col-md-6 mb-3">
             <label class="form-label"><?= htmlspecialchars($field['label']) ?></label>
-            <select name="<?= $field['field_key'] ?>" class="form-select" required></select>
+            <select name="<?= htmlspecialchars((string) $field['field_key']) ?>" class="form-select" required></select>
           </div>
         <?php elseif ($field['field_key'] === 'employment_type'): ?>
           <div class="col-md-6 mb-3">
@@ -141,9 +147,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
           <div class="col-md-6 mb-3">
             <label class="form-label"><?= htmlspecialchars($field['label']) ?></label>
             <?php if ($field['input_type'] === 'textarea'): ?>
-              <textarea name="<?= $field['field_key'] ?>" class="form-control" rows="3"></textarea>
+              <textarea name="<?= htmlspecialchars((string) $field['field_key']) ?>" class="form-control" rows="3"></textarea>
             <?php elseif ($field['input_type'] === 'select'): ?>
-              <select name="<?= $field['field_key'] ?>" class="form-control">
+              <select name="<?= htmlspecialchars((string) $field['field_key']) ?>" class="form-control">
                 <option value="">Select Option</option>
                 <?php
                 $options = array_map('trim', explode(',', $field['options']));
@@ -154,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
                 <?php endforeach; ?>
               </select>
             <?php else: ?>
-              <input type="<?= $field['input_type'] ?>" name="<?= $field['field_key'] ?>" class="form-control" required>
+              <input type="<?= htmlspecialchars((string) $field['input_type']) ?>" name="<?= htmlspecialchars((string) $field['field_key']) ?>" class="form-control" required>
             <?php endif; ?>
           </div>
         <?php endif; ?>

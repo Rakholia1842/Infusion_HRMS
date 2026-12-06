@@ -1,7 +1,6 @@
 {
     "require": {
         "dompdf/dompdf": "^3.1",
-        "phpmailer/phpmailer": "^6.10",
-        "mpdf/mpdf": "^8.2"
+        "phpmailer/phpmailer": "^7.4"
     }
 }

@@ -1,0 +1,16 @@
+# Personal files: never served directly. They are opened through
+# includes/view_upload.php and includes/download_offer.php after a sign-in check.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F]
+</IfModule>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>

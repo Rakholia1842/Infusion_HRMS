@@ -38,24 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_id']) && isset($
     // Redirect with success message
     header("Location: ../public/dashboard?tab=manage-form&success=deleted");
     exit;
-}
-// this is to activatethe template 
-elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_id'])) {
-    $formID = $_POST['form_id'];
-
-    if (!is_numeric($formID)) {
-        die("Invalid template ID.");
-    }
-
-    // Deactivate all
-    $pdo->query("UPDATE offer_templates SET is_active = 0");
-
-    // Activate selected
-    $stmt = $pdo->prepare("UPDATE offer_templates SET is_active = 1 WHERE id = ?");
-    $stmt->execute([$formID]);
-
-    header("Location: ../public/dashboard?tab=manage_forms&success=activated");
-    exit;
 } else {
+    // (A copied branch here used to switch the active OFFER template using a form id; removed.)
     die("Invalid request.");
 }

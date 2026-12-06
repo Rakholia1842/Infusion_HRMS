@@ -47,12 +47,12 @@
                                 <td><?= htmlspecialchars($row['employment_type']) ?></td>
                                 <td><?= htmlspecialchars($row['contract_tenure']) ?></td>
                                 <td>
-                                    <a href="../offer_letters/<?= htmlspecialchars($row['offer_letter_path']) ?>"
+                                    <a href="../includes/download_offer.php?file=<?= urlencode(basename((string) $row['offer_letter_path'])) ?>"
                                         target="_blank" class="btn btn-sm btn-primary">View</a>
                                 </td>
                                 <td>
                                     <span class="badge bg-<?= $row['email_status'] == 'sent' ? 'success' : 'warning' ?>">
-                                        <?= ucfirst($row['email_status']) ?>
+                                        <?= htmlspecialchars(ucfirst((string) $row['email_status'])) ?>
                                     </span>
                                 </td>
                                 <td>
@@ -164,16 +164,16 @@
 
                                 <td><?= htmlspecialchars($row['name']) ?></td>
                                 <td><?= htmlspecialchars($row['email']) ?></td>
-                                <td><?= htmlspecialchars($row['mobile']) ?></td>
-                                <td><?= date('d M Y', strtotime($row['dob'])) ?></td>
-                                <td><?= htmlspecialchars($row['joining_location']) ?></td>
-                                <td><?= htmlspecialchars($row['experience']) ?></td>
-                                <td><?= htmlspecialchars($row['family_contact']) ?></td>
-                                <td><?= htmlspecialchars($row['family_relation']) ?></td>
+                                <td><?= htmlspecialchars((string) $row['mobile']) ?></td>
+                                <td><?= !empty($row['dob']) ? date('d M Y', strtotime($row['dob'])) : '-' ?></td>
+                                <td><?= htmlspecialchars((string) $row['joining_location']) ?></td>
+                                <td><?= htmlspecialchars((string) $row['experience']) ?></td>
+                                <td><?= htmlspecialchars((string) $row['family_contact']) ?></td>
+                                <td><?= htmlspecialchars((string) $row['family_relation']) ?></td>
                                 <td>
                                     <span
                                         class="badge bg-<?= $row['status'] == 'approved' ? 'success' : ($row['status'] == 'rejected' ? 'danger' : ($row['status'] == 'Done' ? 'primary' : 'warning')) ?>">
-                                        <?= ucfirst($row['status']) ?>
+                                        <?= htmlspecialchars(ucfirst((string) $row['status'])) ?>
                                     </span>
                                 </td>
                                 <td><?= date('d M Y, h:i A', strtotime($row['submitted_at'])) ?></td>
@@ -189,7 +189,7 @@
 
                                         <a href="#" class="text-primary d-block" data-bs-toggle="modal"
                                             data-bs-target="#fileModal_<?= $fileId ?>">
-                                            <li><?= $fileName ?></li>
+                                            <li><?= htmlspecialchars($fileName) ?></li>
                                         </a>
 
 
@@ -203,15 +203,15 @@
                                                     </div>
                                                     <div class="modal-body text-center">
                                                         <?php if (preg_match('/\.pdf$/i', $file)): ?>
-                                                            <iframe src="<?= htmlspecialchars($file) ?>" width="100%"
+                                                            <iframe src="<?= htmlspecialchars(hrms_upload_url($file)) ?>" width="100%"
                                                                 height="500px"></iframe>
                                                         <?php elseif (preg_match('/\.(jpg|jpeg|png)$/i', $file)): ?>
-                                                            <img src="<?= htmlspecialchars($file) ?>" class="img-fluid"
+                                                            <img src="<?= htmlspecialchars(hrms_upload_url($file)) ?>" class="img-fluid"
                                                                 style="max-height: 90vh; object-fit: contain;"
                                                                 alt="<?= htmlspecialchars($fileName) ?>">
                                                         <?php else: ?>
                                                             <p>Preview not available for this file type.</p>
-                                                            <a href="<?= htmlspecialchars($file) ?>" target="_blank"
+                                                            <a href="<?= htmlspecialchars(hrms_upload_url($file)) ?>" target="_blank"
                                                                 class="btn btn-outline-primary">Download</a>
                                                         <?php endif; ?>
                                                     </div>
@@ -222,7 +222,7 @@
                                 </td>
                                 <td>
                                     <?php if ($row['status'] == 'pending'): ?>
-                                        <a href="dashboard?tab=create_offer&uid=<?= $row['uid'] ?>"
+                                        <a href="dashboard?tab=create_offer&uid=<?= htmlspecialchars((string) $row['uid']) ?>"
                                             class="btn btn-success btn-sm" onclick="return confirm('Approve this application?');">Approve
                                         </a>
 
@@ -232,7 +232,7 @@
                                                 onclick="return confirm('Reject this application?');">Reject</button>
                                         </form>
                                     <?php else: ?>
-                                        <span class="text-muted"><?= ucfirst($row['status']) ?></span>
+                                        <span class="text-muted"><?= htmlspecialchars(ucfirst((string) $row['status'])) ?></span>
                                     <?php endif; ?>
                                 </td>
 

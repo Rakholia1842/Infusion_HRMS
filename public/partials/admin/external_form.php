@@ -74,8 +74,8 @@
                 <label for="users" class="form-label">Users</label>
                 <select name="user_ids[]" id="users" class="select2" multiple>
                     <?php foreach ($users as $user): ?>
-                        <option value="<?= $user['uid'] ?>">
-                            <?= htmlspecialchars($user['name']) ?> (<?= $user['email'] ?>)
+                        <option value="<?= htmlspecialchars((string) $user['uid']) ?>">
+                            <?= htmlspecialchars($user['name']) ?> (<?= htmlspecialchars((string) $user['email']) ?>)
                         </option>
                     <?php endforeach; ?>
                 </select>

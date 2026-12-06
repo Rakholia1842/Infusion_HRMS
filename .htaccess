@@ -1,0 +1,7 @@
+# Block files that must never be fetched over the web.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.git(/|$) - [F]
+    RewriteRule ^(config|vendor|templates)(/|$) - [F]
+    RewriteRule ^(composer\.(json|lock)|README\.md)$ - [F]
+</IfModule>

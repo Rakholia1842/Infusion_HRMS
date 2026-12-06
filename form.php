@@ -42,15 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         $value = '';
 
         if ($field['field_type'] === 'file') {
-            if (isset($_FILES["field_$fieldId"]) && $_FILES["field_$fieldId"]['error'] === 0) {
-                $uploadDir = '../uploads/forms/' . $formId . '/';
-                if (!is_dir($uploadDir))
-                    mkdir($uploadDir, 0777, true);
-                $filename = time() . '_' . basename($_FILES["field_$fieldId"]['name']);
-                move_uploaded_file($_FILES["field_$fieldId"]['tmp_name'], $uploadDir . $filename);
-                $location = $uploadDir . $filename;
-                $value = $location;
-            }
+            // This file sits at the project root, so save under __DIR__/uploads (the old
+            // '../uploads/' wrote outside the app). The stored path keeps the
+            // '../uploads/...' form the dashboard pages use.
+            $saved = hrms_save_upload($_FILES["field_$fieldId"] ?? null, __DIR__ . '/uploads/forms/' . (int) $formId);
+            $value = $saved !== '' ? '../uploads/forms/' . (int) $formId . '/' . basename($saved) : '';
         } elseif ($field['field_type'] === 'checkbox') {
             // If checkbox input is not set, it means no box was checked.
             if (isset($_POST["field_$fieldId"]) && is_array($_POST["field_$fieldId"])) {
@@ -67,7 +63,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     }
 
     $successMsg = "Form submitted successfully!";
-    
+    if ($uploadErrors = hrms_upload_errors()) {
+        $successMsg .= ' Some files were not saved: ' . htmlspecialchars(implode(' ', $uploadErrors));
+    }
+
     echo "<div class='alert alert-success mt-3'>Form submitted successfully.</div>";
 }
 ?>
