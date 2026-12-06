@@ -46,8 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
 
   $template = str_replace(
     ['[EMPLOYEE_NAME]', '[DESIGNATION]', '[DEPARTMENT]', '[SALARY]', '[EMPLOYMENT_TYPE]', '[START_DATE]', '[TENURE]', '[Location]'],
-    // Values are escaped: the name and location are typed by the candidate, and the
-    // PDF renderer loads remote resources, so raw HTML here could make the server fetch URLs.
+    // Values are escaped: the name and location are typed by the candidate, so raw
+    // HTML here could add images or markup to the letter.
     array_merge(
       array_map(fn($v) => htmlspecialchars((string) $v), [$employeeName, $designation, $department, $salary, $employmentType, $startDate]),
       [$tenure, htmlspecialchars((string) $location)]
@@ -55,9 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['employment_type'])) {
     $template
   );
 
-  $dompdf = new Dompdf();
-  $dompdf->set_option('isRemoteEnabled', true);
-  $dompdf->loadHtml($template);
+  // No network access while rendering: allowed images are embedded first.
+  $dompdf = hrms_new_pdf();
+  $dompdf->loadHtml(hrms_inline_pdf_images($template));
   $dompdf->setPaper('A4', 'portrait');
   $dompdf->render();
 

@@ -191,6 +191,123 @@ function hrms_embed_iframe(string $value): string
         . ' sandbox="allow-forms allow-scripts allow-same-origin allow-popups"></iframe>';
 }
 
+/**
+ * A Dompdf that cannot reach the network or read files outside the app:
+ * no remote loading, no PHP or JavaScript in the document, chroot = app folder.
+ * Images a template needs are embedded first by hrms_inline_pdf_images().
+ */
+function hrms_new_pdf(): \Dompdf\Dompdf
+{
+    $options = new \Dompdf\Options();
+    $options->setIsRemoteEnabled(false);
+    $options->setIsPhpEnabled(false);
+    $options->setIsJavascriptEnabled(false);
+    $options->setChroot([realpath(__DIR__ . '/..')]);
+    return new \Dompdf\Dompdf($options);
+}
+
+/**
+ * Replace remote images in a template (img src="..." and CSS url(...)) with
+ * embedded copies, fetched by the server itself and only from the hosts in
+ * the settings (pdf_image_hosts, default infusionbi.com). Any other remote
+ * image becomes a blank pixel, so a template or a typed value cannot make the
+ * server fetch an arbitrary address.
+ */
+function hrms_inline_pdf_images(string $html, ?array $hosts = null): string
+{
+    $hosts = array_map('strtolower', $hosts ?? ($GLOBALS['hrmsConfig']['pdf_image_hosts'] ?? ['infusionbi.com']));
+    $blank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+    $embed = static function (string $url) use ($hosts, $blank): string {
+        $url = html_entity_decode($url, ENT_QUOTES);
+        if (!hrms_pdf_host_allowed($url, $hosts)) {
+            return $blank;
+        }
+        $bytes = hrms_fetch_pdf_image($url, $hosts);
+        return $bytes === null ? $blank : 'data:' . $bytes[0] . ';base64,' . base64_encode($bytes[1]);
+    };
+    $html = preg_replace_callback(
+        '/(\bsrc\s*=\s*)(["\'])(https?:\/\/[^"\']+)\2/i',
+        fn ($m) => $m[1] . $m[2] . $embed($m[3]) . $m[2],
+        $html
+    );
+    return preg_replace_callback(
+        '/\burl\(\s*(["\']?)(https?:\/\/[^"\')\s]+)\1\s*\)/i',
+        fn ($m) => "url('" . $embed($m[2]) . "')",
+        $html
+    );
+}
+
+/**
+ * An https address on one of the allowed hosts (or a subdomain of one). */
+function hrms_pdf_host_allowed(string $url, array $hosts): bool
+{
+    $parts = parse_url($url);
+    $host = strtolower($parts['host'] ?? '');
+    if (($parts['scheme'] ?? '') !== 'https' || $host === '' || isset($parts['user']) || isset($parts['port'])) {
+        return false;
+    }
+    foreach ($hosts as $h) {
+        if ($host === $h || str_ends_with($host, '.' . $h)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Download one image for a PDF: https, 5 s, 2 MB, PNG/JPEG/GIF only (checked
+ * from the bytes). Up to 3 redirects, each of which must stay on an allowed
+ * host. Cached for a day; a stale copy is used if the site is down.
+ * Returns [mime, bytes] or null.
+ */
+function hrms_fetch_pdf_image(string $url, array $hosts): ?array
+{
+    $dir = sys_get_temp_dir() . '/hrms-pdf-images';
+    $file = $dir . '/' . sha1($url);
+    $fresh = is_file($file) && filemtime($file) > time() - 86400;
+    $bytes = $fresh ? file_get_contents($file) : false;
+    if ($bytes === false) {
+        $ctx = stream_context_create(['http' => ['timeout' => 5, 'follow_location' => 0, 'ignore_errors' => true,
+            'user_agent' => 'HRMS offer letter'], 'ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+        $got = false;
+        $next = $url;
+        for ($hop = 0; $hop <= 3 && $next !== null; $hop++) {
+            $current = $next;
+            $http_response_header = [];   // a failed request leaves the previous hop's headers otherwise
+            $body = @file_get_contents($current, false, $ctx, 0, 2 * 1024 * 1024 + 1);
+            $headers = $http_response_header;
+            $status = preg_match('#^HTTP/\S+\s+(\d{3})#', $headers[0] ?? '', $m) ? (int) $m[1] : 0;
+            $next = null;
+            if ($status === 200) {
+                $got = $body;
+            } elseif ($status >= 300 && $status < 400) {
+                foreach ($headers as $h) {
+                    if (preg_match('/^Location:\s*(\S+)/i', $h, $m)) {
+                        $loc = str_starts_with($m[1], '/') ? 'https://' . parse_url($current, PHP_URL_HOST) . $m[1] : $m[1];
+                        $next = hrms_pdf_host_allowed($loc, $hosts) ? $loc : null;
+                    }
+                }
+            }
+        }
+        $isImage = is_string($got) && $got !== '' && strlen($got) <= 2 * 1024 * 1024
+            && in_array((new finfo(FILEINFO_MIME_TYPE))->buffer($got), ['image/png', 'image/jpeg', 'image/gif'], true);
+        if ($isImage) {
+            $bytes = $got;
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0700, true);
+            }
+            @file_put_contents($file, $bytes);
+        } elseif (is_file($file)) {
+            $bytes = file_get_contents($file);
+        }
+    }
+    if (!is_string($bytes) || $bytes === '') {
+        return null;
+    }
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->buffer($bytes);
+    return in_array($mime, ['image/png', 'image/jpeg', 'image/gif'], true) ? [$mime, $bytes] : null;
+}
+
 /** Link to a stored upload through the signed-in viewer (uploads/ is not public). */
 function hrms_upload_url(string $storedPath, string $prefix = '../includes/'): string
 {

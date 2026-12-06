@@ -12,6 +12,9 @@ return [
     ],
     // true shows PHP errors in the browser; keep false on the live site.
     'debug' => false,
+    // Sites whose images an offer letter template may use (https only; subdomains included).
+    // They are downloaded by the server and embedded; the PDF renderer itself has no network access.
+    'pdf_image_hosts' => ['infusionbi.com'],
     'mail' => [
         'transport' => 'smtp',   // 'smtp' sends; 'log' writes .eml files to log_dir (testing)
         'host' => 'smtp.example.com',
